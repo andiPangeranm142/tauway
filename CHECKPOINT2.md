@@ -45,8 +45,9 @@ The scaffolded miner and validator have been run against each other locally.
   is the remaining chain-side blocker.
 - No external users yet. The tool needs subnet builders outside this project
   to run the scaffold and report where it breaks.
-- The public repository, docs deployment, and demo video are not published
-  yet, so there is no public link to share at this checkpoint.
+- The demo video is not recorded yet. The public repository is live at
+  https://github.com/andiPangeranm142/tauway and the evidence site at
+  https://tauway.pages.dev.
 
 ## Next steps
 
@@ -54,7 +55,7 @@ The scaffolded miner and validator have been run against each other locally.
    then a testnet dry run of the scaffolded subnet.
 2. Add more red-team scenarios, including colluding validators and stake
    majority cases, and a scenario file format teams can extend.
-3. Publish the repository and a docs site, and get the scaffold in front of
-   subnet builders for feedback.
+3. Get the scaffold in front of subnet builders for feedback, and publish the
+   Python package so teams can install it directly.
 4. Record the demo video and write the pitch before the 19 Jan 2027 final
    submission deadline.
