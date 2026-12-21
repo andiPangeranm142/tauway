@@ -1,5 +1,8 @@
 # Tauway
 
+Evidence site: https://tauway.pages.dev
+Repository: https://github.com/andiPangeranm142/tauway
+
 Tauway is a launch kit for Bittensor v11 subnets. Bittensor 11 removed the
 Axon, Dendrite, and Synapse networking stack and replaced it with btauth/1
 hotkey-signed HTTP requests. The old subnet template no longer runs, so every
