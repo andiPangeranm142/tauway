@@ -1,0 +1,100 @@
+"""Tauway command line: init, doctor, redteam, demo, conformance, facts, mcp."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import btauth, doctor, ed25519, mcp_server, redteam, scaffold, ss58
+from .demo import render as render_demo
+from .demo import run_demo
+from .facts import V11_FACTS
+
+# Official test vector, Bittensor docs, Signed requests page, checked 21 Dec 2026.
+VECTOR = {
+    "sender": "5FA9nQDVg267DEd8m1ZypXLBnvN7SFxYwV7ndqSYGiN9TTpu",
+    "receiver": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty",
+    "nonce": 1752076800000000000,
+    "body": b'{"prompt": "hello"}',
+    "target": "/generate?stream=false",
+    "signature": ("0x1a6b631988bf1f7ea093ab9d5acf61f05c316d0b0e428b24b487b75a5f6ee0e1a"
+                  "56a26918fdf871b6cf09437e6588023a4ce423cf622621b2a7feee17612f704"),
+}
+
+
+def conformance() -> bool:
+    payload = btauth.build_payload(
+        scheme="ed25519", method="POST", target=VECTOR["target"],
+        body=VECTOR["body"], nonce=VECTOR["nonce"],
+        sender=VECTOR["sender"], receiver=VECTOR["receiver"])
+    return ed25519.verify(ss58.decode(VECTOR["sender"]), payload,
+                          bytes.fromhex(VECTOR["signature"][2:]))
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="tauway",
+        description="Launch kit for Bittensor v11 subnets: scaffold, sign, score, gate.")
+    sub = parser.add_subparsers(dest="command", required=True)
+    p_init = sub.add_parser("init", help="scaffold a new v11 subnet project")
+    p_init.add_argument("path")
+    p_init.add_argument("--name", default=None)
+    p_doctor = sub.add_parser("doctor", help="preflight-check a subnet project")
+    p_doctor.add_argument("path", nargs="?", default=".")
+    p_doctor.add_argument("--json", action="store_true")
+    p_red = sub.add_parser("redteam", help="run incentive attack scenarios")
+    p_red.add_argument("--gate", action="store_true",
+                       help="exit 1 when hardened scoring leaks past a threshold")
+    p_red.add_argument("--json", action="store_true")
+    sub.add_parser("demo", help="run the local miner/validator demo end to end")
+    sub.add_parser("conformance", help="verify against the official btauth/1 test vector")
+    sub.add_parser("facts", help="print verified Bittensor v11 facts")
+    sub.add_parser("mcp", help="serve the MCP stdio server for coding agents")
+    args = parser.parse_args(argv)
+
+    if args.command == "init":
+        root = Path(args.path)
+        try:
+            scaffold.create(root, name=args.name or root.name)
+        except FileExistsError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print(f"created {root}")
+        print("next: tauway doctor " + str(root) + " && tauway redteam --gate")
+        return 0
+    if args.command == "doctor":
+        result = doctor.check(args.path)
+        if args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            for check in result["checks"]:
+                print(f"{'ok  ' if check['ok'] else 'FAIL'} {check['check']}")
+            for finding in result["findings"]:
+                print(f"finding: {finding}")
+            print("doctor: PASS" if result["ok"] else "doctor: FAIL")
+        return 0 if result["ok"] else 1
+    if args.command == "redteam":
+        report = redteam.run()
+        if args.json:
+            print(json.dumps(report, indent=2))
+        else:
+            print(redteam.render_markdown(report))
+            print("hardened gate:", "PASS" if redteam.gate(report["hardened"]) else "FAIL")
+            print("naive gate:", "PASS" if redteam.gate(report["naive"]) else "FAIL")
+        if args.gate and not redteam.gate(report["hardened"]):
+            return 1
+        return 0
+    if args.command == "demo":
+        print(render_demo(run_demo()))
+        return 0
+    if args.command == "conformance":
+        ok = conformance()
+        print("official btauth/1 ed25519 vector:", "PASS" if ok else "FAIL")
+        return 0 if ok else 1
+    if args.command == "facts":
+        for fact in V11_FACTS:
+            print(f"- {fact}")
+        return 0
+    if args.command == "mcp":
+        mcp_server.serve()
+        return 0
+    return 2
