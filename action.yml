@@ -1,0 +1,18 @@
+name: Tauway red-team gate
+description: Fail CI when a subnet scoring or aggregation policy leaks reward to attackers.
+inputs:
+  scenarios:
+    description: Optional JSON scenario file extending the suite
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        python3 -m pip install --quiet "tauway @ git+https://github.com/${{ github.repository }}.git@${{ github.sha }}" || python3 -m pip install --quiet .
+        if [ -n "${{ inputs.scenarios }}" ]; then
+          tauway redteam --gate --scenarios "${{ inputs.scenarios }}" --html tauway-report.html | tee -a "$GITHUB_STEP_SUMMARY"
+        else
+          tauway redteam --gate --html tauway-report.html | tee -a "$GITHUB_STEP_SUMMARY"
+        fi

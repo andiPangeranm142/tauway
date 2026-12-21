@@ -22,7 +22,8 @@ pitch. No live presentation requirement found on the official page.
 - [x] Brand: Tauway, the slipway a subnet launches from; no Bittensor or PyPI name collision found
 - [x] UI direction: CLI first, terminal ledger identity, no web dashboard
 - [x] Build: standard library only Python, 23 tests passing, demo end to end
-- [ ] Polish and freeze: sr25519 path with official SDK, more attack scenarios, docs site
+- [x] Evolution upgrade: field teardown in TEARDOWN.md, signed answers, persistent replay store, sr25519 end to end, validator-side red team, migrate codemod, pytest fixtures, live scan, evidence page, wheel verified
+- [ ] Polish and freeze: local node and testnet dry run, external user feedback
 - [x] README: proof table, judging highlights, honest limits
 - [ ] Pitch story and slides
 - [ ] Demo video: MuxPort method, Andi voice clone at natural tempo, frame QA
@@ -37,3 +38,10 @@ pitch. No live presentation requirement found on the official page.
 - 21 Dec 2026: demo run, honest weight 1.000, copier 0.000, lazy 0.000, replay and unsigned requests rejected with HTTP 401.
 - 21 Dec 2026: scaffolded subnet miner and validator run against each other locally, answer HELLO SUBNET, dry-run weight 1.0.
 - 21 Dec 2026: red-team gate, hardened PASS, naive FAIL, Sybil share 0.667 naive against 0.000 hardened.
+- 21 Dec 2026: evolution upgrade after field teardown. 34 tests pass under
+  pytest with the official SDK installed, 33 plus 1 skip without it.
+  Validator-side red team: colluding 0.425 naive against 0.000 defended,
+  stake majority 0.711 against 0.000. Live scan read 141 subnets, 25 under
+  1000 TAO pool liquidity, third-party indexer caveat printed. Wheel
+  tauway-0.2.0 built, installed, fixtures and console script verified.
+  Evidence page generated and screenshot-checked at 390px.

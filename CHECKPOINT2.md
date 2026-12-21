@@ -28,15 +28,21 @@ Tauway ships the replacement layer as one product:
   weight 1.000, the copier and lazy miners earn 0.000, and replayed and
   unsigned requests are rejected.
 
-The package is standard library only Python with 23 automated tests passing.
+The package core is standard library only Python with 34 automated tests
+passing. Since the first checkpoint draft, Tauway also gained signed miner
+answers bound to the request nonce, a persistent replay store, sr25519 sign
+and verify end to end through the official SDK, validator-side red-team
+scenarios (colluding validators, stake majority, lazy validator, weight
+copying validator) with scenario files and HTML reports, a v10 to v11
+migration scan and codemod, pytest fixtures, a live structural scan reading
+141 subnets, a generated evidence page, and a verified installable wheel.
 The scaffolded miner and validator have been run against each other locally.
 
 ## Blockers
 
-- Sr25519 signing and verification currently delegate to the official
-  Bittensor SDK when installed; ed25519 works natively with no dependencies.
-  Wiring the SDK path end to end and testing it against a local node is the
-  main technical blocker.
+- Sr25519 now signs and verifies end to end through the official SDK.
+  Testing the scaffolded subnet against a local node and a testnet dry run
+  is the remaining chain-side blocker.
 - No external users yet. The tool needs subnet builders outside this project
   to run the scaffold and report where it breaks.
 - The public repository, docs deployment, and demo video are not published

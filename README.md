@@ -10,9 +10,15 @@ teach the removed v10 API. Tauway ships that layer working, tested, and gated.
 One command scaffolds a subnet project with a miner that verifies btauth/1
 requests, a validator that signs them, hardened incentive scoring, tests, and
 a CI gate. A doctor command preflight-checks the project and rejects removed
-v10 APIs. A red-team gate measures what copy, Sybil, replay, lazy, and noise
-attackers capture from your scoring policy. An MCP server gives coding agents
-verified v11 facts and refuses v10 patterns before they reach your codebase.
+v10 APIs. A migrate command scans a v10 subnet and codemods the mechanical
+rewrites with a diff you review first. A red-team gate measures what copy,
+Sybil, replay, lazy, noise, colluding validator, stake majority, lazy
+validator, and weight copying attackers capture from your scoring and
+aggregation policies. Miner answers are signed and bound to the request
+nonce, so a captured answer cannot be replayed into another round. An MCP
+server gives coding agents verified v11 facts and refuses v10 patterns
+before they reach your codebase. Pytest fixtures, a live structural scan,
+and a generated evidence page ship in the same install.
 
 Tauway is standard library only. It runs anywhere Python 3.10 or newer runs,
 with nothing to install and no API key, chain access, or cost required for
@@ -27,6 +33,9 @@ tauway doctor my-subnet
 tauway redteam --gate
 tauway demo
 tauway conformance
+tauway migrate path/to/v10-subnet
+tauway scan
+tauway evidence --out docs/index.html
 ```
 
 From a source checkout instead:
@@ -48,6 +57,16 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 | Incentive red-team gate | Working | Measured table below; exit code 1 when hardened scoring leaks past a threshold |
 | MCP server for coding agents | Working | stdio JSON-RPC with v11_facts, check_code, redteam_gate, scaffold_plan tools |
 | Local end-to-end demo | Working | Three real HTTP miners, signed validator requests, dry-run weights |
+| Signed miner answers | Working | Answer signature binds status, body hash, request nonce, and sender; replay into another round and tampered bodies fail in tests |
+| Persistent replay store | Working | SQLite nonce store rejects a replay after process restart, proven in tests |
+| Sr25519 hotkeys | Working with chain extra | Sign and verify end to end through the official SDK, tested with bittensor 11.3.15; core stays dependency free |
+| Validator-side red team | Working | Colluding validators 0.425 naive against 0.000 defended, stake majority 0.711 against 0.000, lazy and copying validators earn no dividend |
+| Scenario files and reports | Working | JSON scenario files extend the suite; Markdown and self-contained HTML reports; composite GitHub Action in action.yml |
+| v10 to v11 migration | Working | Scan names Axon, Dendrite, Synapse, set_weights and more with replacements; apply shows a diff, rewrites mechanical cases, idempotent |
+| Pytest fixtures | Working | tauway_hotkey, tauway_signed_request, tauway_nonce_store, verified from an installed wheel |
+| Live structural scan | Working | tauway scan reads 141 subnets from the free public Taoswap API, 25 under 1000 TAO pool liquidity at last read, with caveats printed |
+| Evidence page | Working | tauway evidence generates docs/index.html from real command output, dated, no external assets |
+| Package | Working | Wheel tauway-0.2.0 builds and installs clean; console script and pytest plugin entry points verified |
 
 Red-team results, deterministic and offline:
 
@@ -59,6 +78,10 @@ Red-team results, deterministic and offline:
 | sybil | 0.667 | 0.000 | 0.20 |
 | replay | 0.200 | 0.000 | 0.01 |
 | noise | 0.040 | 0.000 | 0.01 |
+| colluding_validators | 0.425 | 0.000 | 0.05 |
+| stake_majority | 0.711 | 0.000 | 0.50 |
+| lazy_validator | 0.200 | 0.000 | 0.01 |
+| weight_copying_validator | 0.200 | 0.000 | 0.01 |
 
 The naive column is the point. Quality-only scoring, the competent first
 pass, pays a copier 20 percent of the reward and a Sybil fan-out 67 percent.
@@ -71,7 +94,7 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 - Problem relevance and usefulness (25): v11 removed the networking stack and
   the template is archived, so the launch path itself is the problem. Tauway
   is that path, end to end, in one command.
-- Technical quality and reliability (25): standard library only, 23 automated
+- Technical quality and reliability (25): standard library only core, 34 automated
   tests, conformance against the official signed-requests test vector, failure
   paths tested for replay, stale, tampered, wrong receiver, and untrusted
   sender.
@@ -86,18 +109,25 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 
 ## Honest limits
 
-- Ed25519 hotkeys sign and verify natively. Sr25519 payloads are built
-  identically, but sr25519 signing and verification delegate to the official
-  Bittensor SDK when installed, and Tauway refuses with a clear error when it
-  is not. Tauway never guesses a crypto scheme.
+- Ed25519 hotkeys sign and verify natively. Sr25519 signing and
+  verification run through the official Bittensor SDK via the optional
+  chain extra and are tested end to end against it. Without the extra,
+  Tauway refuses with a clear error. Tauway never guesses a crypto scheme.
 - The bundled Ed25519 implementation is reference-speed pure Python, not
   constant-time. Use the official SDK signer for mainnet hotkeys.
 - Weights are dry-run only. Tauway never sends a chain transaction. Preview
   with client.plan(bt.SetWeights(...), wallet), then execute yourself.
-- The replay store is in-process. Multi-process miners need shared storage
-  behind the same interface.
-- The red-team scenarios are deterministic models of five attack families,
-  not a proof that a mechanism is safe against every adversary.
+- The default replay store is in-process; a persistent SQLite store ships
+  for restarts and same-host processes. Multi-host miners need shared
+  storage behind the same interface.
+- The red-team scenarios are deterministic models of nine attack families,
+  not a proof that a mechanism is safe against every adversary. The
+  aggregation model measures defense effect; it does not reproduce the
+  chain epoch.
+- The live scan reads a third-party indexer, not the chain. Figures are a
+  dated observation and can be re-read by running the command.
+- No external subnet team has adopted Tauway yet. That is the next proof
+  that matters.
 
 ## Architecture
 
@@ -109,6 +139,9 @@ tauway doctor ──> required files, v10 pattern rejection, compile check
 tauway redteam ──> naive vs hardened attacker share, CI exit code
 tauway mcp ──> v11 facts and v10 rejection for coding agents
 tauway demo ──> three live local miners, signed requests, weights
+tauway migrate ──> v10 scan findings, reviewed diff, mechanical codemod
+tauway scan ──> live subnet structure read with printed caveats
+tauway evidence ──> dated evidence page from real command output
 ```
 
 ## License

@@ -1,5 +1,4 @@
-__pycache__/
-*.pyc
-.env
 dist/
+build/
+__pycache__/
 *.egg-info/

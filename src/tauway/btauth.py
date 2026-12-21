@@ -186,3 +186,38 @@ class CallerPolicy:
                 return False
             hits.append(now)
             return True
+
+
+def sign_headers_sr25519(*, seed: bytes, receiver: str | None,
+                         method: str, target: str, body: bytes,
+                         nonce: int | None = None) -> dict:
+    """Sign a request with an sr25519 hotkey through the official SDK.
+
+    Sr25519 is the default Bittensor hotkey scheme. Tauway core stays
+    dependency free, so this path needs the optional chain extra:
+    pip install 'tauway[chain]'. The sender address is derived from the
+    seed by the SDK, never trusted from input.
+    """
+    try:
+        from bittensor import sp_core
+    except ImportError:
+        raise AuthError(
+            "sr25519 signing needs the official bittensor SDK; "
+            "install tauway[chain] or use an ed25519 hotkey") from None
+    keypair = sp_core.Keypair.create_from_seed(
+        seed, crypto_type=sp_core.CRYPTO_SR25519)
+    sender = keypair.ss58_address
+    nonce = nonce if nonce is not None else time.time_ns()
+    payload = build_payload(scheme="sr25519", method=method, target=target,
+                            body=body, nonce=nonce, sender=sender,
+                            receiver=receiver)
+    headers = {
+        "X-Bittensor-Version": "1",
+        "X-Bittensor-Hotkey": sender,
+        "X-Bittensor-Nonce": str(nonce),
+        "X-Bittensor-Crypto": "sr25519",
+        "X-Bittensor-Signature": "0x" + keypair.sign(payload).hex(),
+    }
+    if receiver:
+        headers["X-Bittensor-Receiver"] = receiver
+    return headers

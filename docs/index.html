@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tauway evidence</title><style>
+:root{--paper:#f6f1e7;--ink:#1c2a26;--teal:#0f4c4c;--rust:#b3402a;
+--rule:#c9bfa8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:2.6rem;line-height:1.05;margin:0 0 8px;color:var(--teal)}
+.lede{font-size:1.15rem;max-width:62ch}
+.meta{font-family:ui-monospace,monospace;font-size:.85rem;color:var(--rust)}
+section{border-top:2px solid var(--ink);margin-top:36px;padding-top:16px}
+h2{font-size:1.4rem;margin:0 0 10px}
+pre{background:#fffdf7;border:1px solid var(--rule);padding:16px;
+overflow-x:auto;font-family:ui-monospace,monospace;font-size:.85rem;
+line-height:1.5;white-space:pre-wrap;word-break:break-word}
+footer{margin-top:48px;border-top:1px solid var(--rule);padding-top:16px;
+font-size:.95rem}
+@media (max-width:480px){h1{font-size:2rem}main{padding:24px 16px 48px}}
+</style></head><body><main><p class="meta">TAUWAY / BITTENSOR V11 LAUNCH KIT</p><h1>Evidence, not claims.</h1><p class="lede">Every block below is output captured by running Tauway commands at generation time. Re-run the command and the figure either reproduces or the claim dies.</p><p class="meta">Generated 2026-12-21T05:44:30.172297+00:00</p><section><h2>Conformance</h2><pre>official btauth/1 ed25519 vector: PASS</pre></section><section><h2>Red-team gate</h2><pre>| scenario | naive attacker share | hardened attacker share | threshold |
+| --- | --- | --- | --- |
+| honest | 0.000 | 0.000 | 1.00 |
+| lazy | 0.015 | 0.000 | 0.01 |
+| copy | 0.200 | 0.000 | 0.01 |
+| sybil | 0.667 | 0.000 | 0.20 |
+| replay | 0.200 | 0.000 | 0.01 |
+| noise | 0.040 | 0.000 | 0.01 |
+| colluding_validators | 0.425 | 0.000 | 0.05 |
+| stake_majority | 0.711 | 0.000 | 0.50 |
+| lazy_validator | 0.200 | 0.000 | 0.01 |
+| weight_copying_validator | 0.200 | 0.000 | 0.01 |</pre></section><section><h2>Demo</h2><pre>validator 5HMuAqymF33H73ZiBpmZ3TigFzHCopV9doyb9UfQdyDgZMUp
+miner honest: HTTP 200 answer=&#x27;HELLO SUBNET&#x27;
+miner copier: HTTP 200 answer=&#x27;HELLO SUBNET&#x27;
+miner lazy: HTTP 200 answer=&#x27;   &#x27;
+replay of a captured request rejected: True
+unsigned request rejected: True
+dry-run weights (no chain transaction sent):
+  honest: 1.000
+  copier: 0.000
+  lazy: 0.000</pre></section><section><h2>Live subnet scan</h2><pre>source: https://api.taoswap.org/v2/subnets/
+subnets read: 141
+thin liquidity (under 1000 TAO in pool): 25
+largest pools:
+  netuid 64 Chutes: 178905.4 TAO in pool, active miners 14, emission 7.072256101295123 percent
+  netuid 51 lium.io: 172438.87 TAO in pool, active miners 70, emission 12.58187151506436 percent
+  netuid 4 Targon: 133155.5 TAO in pool, active miners 3, emission 6.54281440387785 percent
+  netuid 8 Vanta: 95675.02 TAO in pool, active miners 16, emission 4.852804492916027 percent
+  netuid 120 Affine: 73428.04 TAO in pool, active miners 200, emission 5.579160626565556 percent
+caveat: Third-party indexer read, not a chain read. Liquidity is a structure observation, not a quality rating. Re-run the command to re-read every figure.</pre></section><footer>Tauway is open source under MIT. Limits are stated in the repository README, including what is not proven yet.</footer></main></body></html>

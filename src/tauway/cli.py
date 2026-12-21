@@ -4,7 +4,8 @@ import json
 import sys
 from pathlib import Path
 
-from . import btauth, doctor, ed25519, mcp_server, redteam, scaffold, ss58
+from . import (btauth, doctor, ed25519, evidence, live, mcp_server, migrate,
+               redteam, scaffold, ss58)
 from .demo import render as render_demo
 from .demo import run_demo
 from .facts import V11_FACTS
@@ -45,6 +46,17 @@ def main(argv=None) -> int:
     p_red.add_argument("--gate", action="store_true",
                        help="exit 1 when hardened scoring leaks past a threshold")
     p_red.add_argument("--json", action="store_true")
+    p_red.add_argument("--scenarios", action="append", default=[],
+                       help="JSON scenario file extending the suite")
+    p_red.add_argument("--html", default=None,
+                       help="write a self-contained HTML report to this path")
+    p_mig = sub.add_parser("migrate", help="scan or codemod a v10 subnet to v11")
+    p_mig.add_argument("path", nargs="?", default=".")
+    p_mig.add_argument("--apply", action="store_true",
+                       help="apply mechanical rewrites (default: scan and diff)")
+    sub.add_parser("scan", help="live read-only structural scan of subnets")
+    p_ev = sub.add_parser("evidence", help="generate the evidence page from real output")
+    p_ev.add_argument("--out", default="docs/index.html")
     sub.add_parser("demo", help="run the local miner/validator demo end to end")
     sub.add_parser("conformance", help="verify against the official btauth/1 test vector")
     sub.add_parser("facts", help="print verified Bittensor v11 facts")
@@ -73,15 +85,60 @@ def main(argv=None) -> int:
             print("doctor: PASS" if result["ok"] else "doctor: FAIL")
         return 0 if result["ok"] else 1
     if args.command == "redteam":
-        report = redteam.run()
+        report = redteam.run(scenario_files=args.scenarios)
         if args.json:
             print(json.dumps(report, indent=2))
         else:
             print(redteam.render_markdown(report))
             print("hardened gate:", "PASS" if redteam.gate(report["hardened"]) else "FAIL")
             print("naive gate:", "PASS" if redteam.gate(report["naive"]) else "FAIL")
+        if args.html:
+            Path(args.html).write_text(redteam.render_html(report),
+                                       encoding="utf-8")
+            print(f"report written to {args.html}")
         if args.gate and not redteam.gate(report["hardened"]):
             return 1
+        return 0
+    if args.command == "migrate":
+        findings = migrate.scan(args.path)
+        for finding in findings:
+            print(f"{finding['file']}:{finding['line']} {finding['pattern']}"
+                  f" -> {finding['replacement']}")
+        diff = migrate.apply(args.path, dry_run=not args.apply)
+        if diff:
+            print(diff)
+        print(f"migrate: {len(findings)} finding(s), "
+              + ("applied" if args.apply else "dry run, nothing written"))
+        return 0
+    if args.command == "scan":
+        try:
+            summary = live.summarize(live.fetch())
+        except Exception as exc:
+            print(f"scan failed: {exc}", file=sys.stderr)
+            return 1
+        print(live.render(summary))
+        return 0
+    if args.command == "evidence":
+        import datetime
+        outputs = {
+            "Conformance": "official btauth/1 ed25519 vector: "
+                           + ("PASS" if conformance() else "FAIL"),
+            "Red-team gate": redteam.render_markdown(redteam.run()),
+            "Demo": render_demo(run_demo()),
+        }
+        try:
+            outputs["Live subnet scan"] = live.render(
+                live.summarize(live.fetch()))
+        except Exception as exc:
+            outputs["Live subnet scan"] = f"scan unavailable at generation: {exc}"
+        page = evidence.build_page(
+            outputs=outputs,
+            generated_at=datetime.datetime.now(
+                datetime.timezone.utc).isoformat())
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page, encoding="utf-8")
+        print(f"evidence page written to {out}")
         return 0
     if args.command == "demo":
         print(render_demo(run_demo()))
