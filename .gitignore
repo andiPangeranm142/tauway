@@ -2,3 +2,7 @@ dist/
 build/
 __pycache__/
 *.egg-info/
+dist/
+build/
+*.egg-info/
+__pycache__/

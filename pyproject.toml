@@ -8,7 +8,9 @@ version = "0.2.0"
 description = "Launch kit for Bittensor v11 subnets: scaffold, btauth/1 signing, hardened scoring, red-team gate, MCP facts server"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+keywords = ["bittensor", "subnet", "validator", "miner", "btauth"]
+classifiers = ["Development Status :: 3 - Alpha", "Intended Audience :: Developers", "Programming Language :: Python :: 3", "Topic :: Software Development :: Libraries"]
 authors = [{ name = "Andi Pangeran" }]
 dependencies = []
 

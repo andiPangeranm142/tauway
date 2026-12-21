@@ -27,7 +27,7 @@ local development.
 ## Quickstart
 
 ```bash
-pip install tauway
+pip install .  # from a source checkout; PyPI release pending
 tauway init my-subnet
 tauway doctor my-subnet
 tauway redteam --gate
