@@ -185,6 +185,24 @@ class EvidenceTest(unittest.TestCase):
         self.assertIn("2026-12-21", html)
         self.assertIn('name="viewport"', html)
 
+    def test_evidence_page_renders_bars_not_raw_markdown(self):
+        from tauway import evidence, redteam
+        report = redteam.run()
+        html = evidence.build_page(
+            outputs={"Conformance": "official btauth/1 ed25519 vector: PASS",
+                     "Red-team gate": redteam.render_markdown(report)},
+            data={"conformance": True, "redteam": report},
+            generated_at="2026-12-21T12:00:00+07:00")
+        self.assertNotIn("| scenario |", html)
+        self.assertNotIn("colluding_validators", html)
+        self.assertIn("colluding validators", html)
+        self.assertIn('class="fill naive"', html)
+        self.assertIn('class="fill hard zero"', html)
+        self.assertIn("0.711", html)
+        self.assertIn("prefers-reduced-motion", html)
+        self.assertIn("https://github.com/andiPangeranm142/tauway", html)
+        self.assertNotIn("\u2014", html)
+
 
 if __name__ == "__main__":
     unittest.main()

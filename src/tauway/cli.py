@@ -120,19 +120,26 @@ def main(argv=None) -> int:
         return 0
     if args.command == "evidence":
         import datetime
+        conformance_ok = conformance()
+        report = redteam.run()
+        demo = run_demo()
         outputs = {
             "Conformance": "official btauth/1 ed25519 vector: "
-                           + ("PASS" if conformance() else "FAIL"),
-            "Red-team gate": redteam.render_markdown(redteam.run()),
-            "Demo": render_demo(run_demo()),
+                           + ("PASS" if conformance_ok else "FAIL"),
+            "Red-team gate": redteam.render_markdown(report),
+            "Demo": render_demo(demo),
         }
+        data = {"conformance": conformance_ok, "redteam": report,
+                "demo": demo}
         try:
-            outputs["Live subnet scan"] = live.render(
-                live.summarize(live.fetch()))
+            scan = live.summarize(live.fetch())
+            outputs["Live subnet scan"] = live.render(scan)
+            data["scan"] = scan
         except Exception as exc:
             outputs["Live subnet scan"] = f"scan unavailable at generation: {exc}"
+            data["scan"] = outputs["Live subnet scan"]
         page = evidence.build_page(
-            outputs=outputs,
+            outputs=outputs, data=data,
             generated_at=datetime.datetime.now(
                 datetime.timezone.utc).isoformat())
         out = Path(args.out)
