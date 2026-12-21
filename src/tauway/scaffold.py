@@ -62,7 +62,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8091)
     args = parser.parse_args()
-    print(f"miner {HOTKEY} listening on 127.0.0.1:{args.port}")
+    print(f"miner {HOTKEY} listening on 127.0.0.1:{args.port}", flush=True)
     ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
 '''
 
@@ -100,9 +100,16 @@ def query_miner(url: str, miner_hotkey: str, prompt: str, challenge: str) -> dic
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--miner", default="http://127.0.0.1:8091")
-    parser.add_argument("--miner-hotkey", required=True)
     parser.add_argument("--prompt", default="hello subnet")
+    parser.add_argument("--miner-hotkey")
+    parser.add_argument("--print-hotkey", action="store_true",
+                        help="print this validator hotkey and exit")
     args = parser.parse_args()
+    if args.print_hotkey:
+        print(HOTKEY)
+        raise SystemExit(0)
+    if not args.miner_hotkey:
+        parser.error("--miner-hotkey is required unless --print-hotkey is used")
     challenge = f"round-{int(time.time())}"
     result = query_miner(args.miner, args.miner_hotkey, args.prompt, challenge)
     expected = args.prompt.upper()
@@ -151,7 +158,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install tauway
+      - run: pip install git+https://github.com/andiPangeranm142/tauway
       - run: tauway doctor .
       - run: tauway redteam --gate
 '''
@@ -165,10 +172,12 @@ answers with the hardened policy, and prints dry-run weights.
 ## Run locally
 
 ```bash
-pip install tauway
-python miner.py --port 8091
-# in a second terminal, with the miner hotkey printed at startup:
+pip install git+https://github.com/andiPangeranm142/tauway
+# 1. print the validator hotkey the miner must trust:
+python validator.py --print-hotkey
+# 2. start the miner trusting that hotkey (it prints its own hotkey):
 TRUSTED_VALIDATORS='{{"<validator-hotkey>": "ed25519"}}' python miner.py --port 8091
+# 3. in a second terminal, query it with the miner hotkey from step 2:
 python validator.py --miner-hotkey <miner-hotkey>
 tauway doctor .
 tauway redteam --gate

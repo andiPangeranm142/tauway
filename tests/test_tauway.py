@@ -166,6 +166,20 @@ class ScaffoldDoctorTests(unittest.TestCase):
             self.assertFalse(result["ok"])
             self.assertTrue(any("Axon" in f for f in result["findings"]))
 
+    def test_scaffold_first_run_path_is_honest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = scaffold.create(Path(tmp) / "s", name="s")
+            readme = (root / "README.md").read_text()
+            validator = (root / "validator.py").read_text()
+            ci = (root / ".github/workflows/tauway-gate.yml").read_text()
+            # PyPI release is pending, so no surface may claim pip install tauway.
+            self.assertNotIn("pip install tauway", readme)
+            self.assertNotIn("pip install tauway", ci)
+            # The miner only trusts configured validators, so the user must be
+            # able to learn the validator hotkey before starting it.
+            self.assertIn("--print-hotkey", validator)
+            self.assertIn("--print-hotkey", readme)
+
     def test_scaffold_refuses_nonempty_dir(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "x"

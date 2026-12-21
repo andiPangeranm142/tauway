@@ -46,6 +46,8 @@ def _call_tool(name: str, args: dict) -> str:
                 f"cd {project}\n"
                 "tauway doctor .\n"
                 "tauway redteam --gate\n"
+                "python validator.py --print-hotkey\n"
+                "TRUSTED_VALIDATORS='{\"<validator-hotkey>\": \"ed25519\"}' "
                 "python miner.py --port 8091\n"
                 "python validator.py --miner-hotkey <miner-hotkey>")
     raise ValueError(f"unknown tool: {name}")
