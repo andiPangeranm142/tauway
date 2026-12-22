@@ -28,8 +28,9 @@ Tauway ships the replacement layer as one product:
   weight 1.000, the copier and lazy miners earn 0.000, and replayed and
   unsigned requests are rejected.
 
-The package core is standard library only Python with 34 automated tests
-passing. Since the first checkpoint draft, Tauway also gained signed miner
+The package core is standard library only Python with 35 automated tests
+passing, plus one more when the official SDK is installed. Since the first
+checkpoint draft, Tauway also gained signed miner
 answers bound to the request nonce, a persistent replay store, sr25519 sign
 and verify end to end through the official SDK, validator-side red-team
 scenarios (colluding validators, stake majority, lazy validator, weight

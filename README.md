@@ -97,8 +97,9 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 - Problem relevance and usefulness (25): v11 removed the networking stack and
   the template is archived, so the launch path itself is the problem. Tauway
   is that path, end to end, in one command.
-- Technical quality and reliability (25): standard library only core, 34 automated
-  tests, conformance against the official signed-requests test vector, failure
+- Technical quality and reliability (25): standard library only core, 35 automated
+  tests passing (one more with the official SDK installed), conformance
+  against the official signed-requests test vector, failure
   paths tested for replay, stale, tampered, wrong receiver, and untrusted
   sender.
 - Bittensor-specific value (20): btauth/1 wire format byte for byte, SS58

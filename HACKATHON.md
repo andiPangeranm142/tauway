@@ -27,8 +27,8 @@ pitch. No live presentation requirement found on the official page.
 - [x] README: proof table, judging highlights, honest limits
 - [ ] Pitch story and slides
 - [ ] Demo video: MuxPort method, Andi voice clone at natural tempo, frame QA
-- [ ] Deployment: evaluate Cloudflare Pages or Workers for docs and demo page, not GitHub by default
-- [ ] Repository: public repo and push only on explicit approval from Andi
+- [x] Deployment: evidence page live at tauway.pages.dev on Cloudflare Pages
+- [x] Repository: public at github.com/andiPangeranm142/tauway
 - [ ] Submission: HackQuest form, only on explicit approval from Andi
 
 ## Evidence log
@@ -45,3 +45,6 @@ pitch. No live presentation requirement found on the official page.
   1000 TAO pool liquidity, third-party indexer caveat printed. Wheel
   tauway-0.2.0 built, installed, fixtures and console script verified.
   Evidence page generated and screenshot-checked at 390px.
+- 22 Dec 2026: daily audit. Test count corrected to 35 passing plus 1 SDK-gated
+  skip (36 collected); deployment and repository tracker items marked done.
+  Checkpoint 2 was submitted on 21 Dec 2026 ahead of the 22 Dec 22:59 WIB limit.
