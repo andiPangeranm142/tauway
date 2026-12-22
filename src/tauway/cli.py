@@ -4,8 +4,9 @@ import json
 import sys
 from pathlib import Path
 
-from . import (btauth, doctor, ed25519, evidence, live, mcp_server, migrate,
-               redteam, scaffold, ss58)
+from . import (btauth, chaincheck, doctor, ed25519, evidence, history, live,
+               mcp_server, migrate, quickstart, redteam, scaffold, ss58,
+               statuscheck)
 from .demo import render as render_demo
 from .demo import run_demo
 from .facts import V11_FACTS
@@ -54,7 +55,20 @@ def main(argv=None) -> int:
     p_mig.add_argument("path", nargs="?", default=".")
     p_mig.add_argument("--apply", action="store_true",
                        help="apply mechanical rewrites (default: scan and diff)")
-    sub.add_parser("scan", help="live read-only structural scan of subnets")
+    p_scan = sub.add_parser("scan", help="live read-only structural scan of subnets")
+    p_scan.add_argument("--history", default=None,
+                        help="append this read to a JSONL history and show the delta")
+    sub.add_parser("quickstart",
+                   help="run the whole first path and print one verdict")
+    p_status = sub.add_parser(
+        "status-check", help="fail when README numbers drift from the code")
+    p_status.add_argument("--readme", default="README.md")
+    p_status.add_argument("--tests", default="tests")
+    p_chain = sub.add_parser(
+        "chaincheck", help="read-only subtensor endpoint check, no transaction")
+    p_chain.add_argument("--network", default="test",
+                         choices=["local", "test", "finney"])
+    p_chain.add_argument("--endpoint", default=None)
     p_ev = sub.add_parser("evidence", help="generate the evidence page from real output")
     p_ev.add_argument("--out", default="docs/index.html")
     sub.add_parser("demo", help="run the local miner/validator demo end to end")
@@ -117,6 +131,28 @@ def main(argv=None) -> int:
             print(f"scan failed: {exc}", file=sys.stderr)
             return 1
         print(live.render(summary))
+        if args.history:
+            print(history.render(history.append(args.history, summary)))
+        return 0
+    if args.command == "quickstart":
+        result = quickstart.run(conformance_fn=conformance)
+        print(quickstart.render(result))
+        return 0 if result["ok"] else 1
+    if args.command == "status-check":
+        scenarios = len(redteam.run()["hardened"])
+        result = statuscheck.check(args.readme, args.tests, scenarios)
+        for failure in result["failures"]:
+            print(f"drift: {failure}")
+        print(f"status-check: {'PASS' if result['ok'] else 'FAIL'} "
+              f"({result['tests']} tests, {result['scenarios']} scenarios)")
+        return 0 if result["ok"] else 1
+    if args.command == "chaincheck":
+        try:
+            result = chaincheck.check(args.network, args.endpoint)
+        except Exception as exc:
+            print(f"chaincheck failed: {exc}", file=sys.stderr)
+            return 1
+        print(chaincheck.render(result))
         return 0
     if args.command == "evidence":
         import datetime
@@ -131,6 +167,13 @@ def main(argv=None) -> int:
         }
         data = {"conformance": conformance_ok, "redteam": report,
                 "demo": demo}
+        try:
+            chain = chaincheck.check("test")
+            outputs["Chain check"] = chaincheck.render(chain)
+            data["chaincheck"] = chain
+        except Exception as exc:
+            outputs["Chain check"] = f"chaincheck unavailable at generation: {exc}"
+            data["chaincheck"] = outputs["Chain check"]
         try:
             scan = live.summarize(live.fetch())
             outputs["Live subnet scan"] = live.render(scan)

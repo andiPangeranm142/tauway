@@ -37,6 +37,14 @@ Total time: about 20 minutes if nothing breaks, 30 if something does.
 Please keep notes as you go. The feedback questions are at the end, and
 the most useful answer is the exact step where you got confused.
 
+## Step 0: one-command verdict (1 minute)
+
+```bash
+tauway quickstart
+```
+
+Expected: conformance PASS, demo weights honest 1.000 copier 0.000 lazy 0.000, red-team gate PASS, scaffold plus doctor PASS, ending with QUICKSTART PASS. If any line fails, copy the exact output into your feedback. Then continue below for the step-by-step path.
+
 ## Step 0. Prerequisites, about 2 minutes
 
 You need:

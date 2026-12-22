@@ -31,13 +31,16 @@ local development.
 
 ```bash
 pip install .  # from a source checkout; PyPI release pending
+tauway quickstart
 tauway init my-subnet
 tauway doctor my-subnet
 tauway redteam --gate
 tauway demo
 tauway conformance
 tauway migrate path/to/v10-subnet
-tauway scan
+tauway scan --history scan-history.jsonl
+tauway chaincheck --network test
+tauway status-check
 tauway evidence --out docs/index.html
 ```
 
@@ -97,15 +100,19 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 - Problem relevance and usefulness (25): v11 removed the networking stack and
   the template is archived, so the launch path itself is the problem. Tauway
   is that path, end to end, in one command.
-- Technical quality and reliability (25): standard library only core, 35 automated
-  tests passing (one more with the official SDK installed), conformance
+- Technical quality and reliability (25): standard library only core, 42 automated
+  tests in the suite (41 passing here, one sr25519 test runs with the
+  official SDK installed), a status-check gate that fails when README
+  numbers drift from the code, conformance
   against the official signed-requests test vector, failure
   paths tested for replay, stale, tampered, wrong receiver, and untrusted
   sender.
 - Bittensor-specific value (20): btauth/1 wire format byte for byte, SS58
   addresses, trusted-scheme rule from the official docs, v10 to v11 migration
-  facts, dry-run weights that map to the bt.SetWeights intent.
-- Usability and documentation (15): one-command scaffold, doctor findings
+  facts, dry-run weights that map to the bt.SetWeights intent, and a read-only
+  chaincheck that reads live testnet block height over WebSocket JSON-RPC
+  with no wallet and no transaction.
+- Usability and documentation (15): one-command quickstart verdict, one-command scaffold, doctor findings
   that name the fix, MCP tools so coding agents stop writing removed APIs.
 - Innovation and ecosystem impact (15): the launch kit, conformance check,
   incentive gate, and agent guardrail ship as one product instead of four

@@ -86,3 +86,29 @@ red-team gate, v10 migration codemod, doctor preflight, pytest fixtures,
 MCP facts, live structural scan, and a generated evidence page. No rival
 covers that whole path; each rival owns one segment of it. The claim is
 breadth with measured proof at every step, not depth on a single axis.
+
+## Round 2, 22 Dec 2026
+
+Field re-read from public sources. assay grew to 743 tests, 13 commands, a
+reward model reproducing on-chain incentive across 17 mainnet subnets, dated
+history reports that flag overturned directions, and a status-check that
+fails the build when published numbers drift from the code. simnet plugs into
+the SDK substrate seam with chain error names and no node, Docker, or test
+TAO. Official Bittensor docs now ship a localnet Docker image with a
+pre-funded dev account, and the testnet faucet is disabled, so a funded
+testnet dry run is not freely available.
+
+Adopted this round, original code: a status-check docs truth gate that
+recounts README test and scenario claims from source; scan history JSONL
+with dated deltas so direction changes are re-readable; a one-command
+quickstart verdict so an outside builder gets the whole proof chain without
+discovering five commands; and a read-only chaincheck over a stdlib
+WebSocket JSON-RPC client that reads live testnet block height with no
+wallet, no transaction, and proxy CONNECT support.
+
+Rejected: chasing assay test count or its reward-model axis, a simulated
+chain, and a funded testnet registration while the faucet is disabled and
+no test TAO is available without asking the community. The full localnet
+dry run remains open until Docker or a source build is available in this
+environment; chaincheck proves the chain side answers and names the exact
+endpoint a scaffold targets, and its caveat says so.
