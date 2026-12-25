@@ -16,7 +16,7 @@ Links:
 
 - Repository: https://github.com/andiPangeranm142/tauway
 - Evidence page: https://tauway.pages.dev
-- Demo video: https://www.youtube.com/watch?v=JPQlQiJgqn8
+- Demo video: https://www.youtube.com/watch?v=KOboFYS03qM
 
 Honest limits before you start:
 
