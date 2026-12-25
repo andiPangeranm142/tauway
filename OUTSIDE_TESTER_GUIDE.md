@@ -223,9 +223,11 @@ README.md  miner.py  pyproject.toml  scoring.py  tests  validator.py
 ```
 
 Open `miner.py` and `validator.py` for a minute. The miner serves plain
-HTTP and verifies btauth/1 signed requests. The validator signs
-requests, scores answers with the hardened policy, and prints dry-run
-weights. Note anything that reads unclear. That is feedback gold.
+HTTP, verifies btauth/1 signed requests, and signs its answers bound to
+the request nonce. The validator signs requests, verifies the answer
+signature before scoring, scores with the hardened policy, and prints
+dry-run weights. Note anything that reads unclear. That is feedback
+gold.
 
 ## Step 6. Run miner and validator against each other, about 5 minutes
 

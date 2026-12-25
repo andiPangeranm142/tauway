@@ -101,8 +101,12 @@ floor sits clear of evaluator noise, and quality is the median of samples.
   the template is archived, so the launch path itself is the problem. Tauway
   is that path, end to end, in one command.
 - Technical quality and reliability (25): standard library only core, 55 automated
-  tests in the suite (54 passing here, one sr25519 test runs with the
-  official SDK installed), a status-check gate that fails when README
+  tests in the suite. The documented unittest command
+  (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 49 of
+  them, 48 passing and one sr25519 test skipped without the official
+  SDK installed; the remaining six pytest-style tests pass separately
+  under pytest, for 54 passing and one skipped in total. A
+  status-check gate that fails when README
   numbers drift from the code, conformance
   against the official signed-requests test vector, failure
   paths tested for replay, stale, tampered, wrong receiver, and untrusted
@@ -162,6 +166,13 @@ development hotkeys not stated in the guide. The volunteer judged Tauway
 usable as a starting scaffold and red-team gate, not yet
 production-ready, mainly pending a testnet dry run. That judgment stands
 as recorded.
+
+The same outside volunteer re-ran the guide against commit fb4c60f on
+25 December 2026 and verified all eight fixes, with the main regression
+path passing: chaincheck read testnet block 8735394 with 22 peers, the
+scaffold answer signature verified, and a fake unsigned miner was
+rejected with exit 1. The volunteer is an outside operator, not an
+adopter; no external subnet team has adopted Tauway yet.
 
 ## Architecture
 

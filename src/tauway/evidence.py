@@ -460,8 +460,9 @@ def build_page(*, outputs: dict, generated_at: str, data: dict = None) -> str:
         + "<footer>"
           '<span class="wordmark"><span class="tau">&#964;</span>auway</span>'
           "<p>Open source under MIT. Limits are stated in the repository "
-          "README. An outside volunteer run by maskur ramadhan on "
-          "25 December 2026 is recorded there with its limits; no "
+          "README. An outside volunteer run and retest by maskur "
+          "ramadhan on 25 December 2026 are recorded there with "
+          "their limits; no "
           "external subnet team has adopted "
           "Tauway yet, and the local node and testnet dry run are "
           "still ahead. "
