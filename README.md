@@ -30,7 +30,9 @@ local development.
 ## Quickstart
 
 ```bash
-pip install .  # from a source checkout; PyPI release pending
+pip install .  # from a source checkout; PyPI release pending, trusted
+               # publishing workflow prepared, not live until the PyPI
+               # project page is verified
 tauway quickstart
 tauway init my-subnet
 tauway doctor my-subnet
@@ -40,6 +42,7 @@ tauway conformance
 tauway migrate path/to/v10-subnet
 tauway scan --history scan-history.jsonl
 tauway chaincheck --network test
+tauway dryrun --out dryrun-receipt.json
 tauway status-check
 tauway evidence --out docs/index.html
 ```
@@ -72,6 +75,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 | Pytest fixtures | Working | tauway_hotkey, tauway_signed_request, tauway_nonce_store, verified from an installed wheel |
 | Live structural scan | Working | tauway scan read 143 subnets from the free public Taoswap API on 25 December 2026, 27 under 1000 TAO pool liquidity on that date, with caveats printed; figures are always quoted with their read date |
 | Evidence page | Working | tauway evidence generates docs/index.html from real command output, dated, no external assets |
+| Dry-run verdict | Working, partial by design | `tauway dryrun` probes the localnet endpoint, reads live testnet, runs a fresh scaffold signed round trip, maps weights to a u16 intent simulation, and writes a dated JSON receipt; on 25 December 2026 it read testnet block 8735615 with 21 peers and returned PARTIAL because no localnet answered in that environment, with the exact official Docker command named as the next step |
 | Package | Working | Wheel tauway-0.2.0 builds and installs clean; console script and pytest plugin entry points verified |
 
 Red-team results, deterministic and offline:
@@ -100,12 +104,12 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 - Problem relevance and usefulness (25): v11 removed the networking stack and
   the template is archived, so the launch path itself is the problem. Tauway
   is that path, end to end, in one command.
-- Technical quality and reliability (25): standard library only core, 55 automated
+- Technical quality and reliability (25): standard library only core, 60 automated
   tests in the suite. The documented unittest command
-  (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 49 of
-  them, 48 passing and one sr25519 test skipped without the official
+  (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 54 of
+  them, 53 passing and one sr25519 test skipped without the official
   SDK installed; the remaining six pytest-style tests pass separately
-  under pytest, for 54 passing and one skipped in total. A
+  under pytest, for 59 passing and one skipped in total. A
   status-check gate that fails when README
   numbers drift from the code, conformance
   against the official signed-requests test vector, failure
@@ -115,7 +119,9 @@ floor sits clear of evaluator noise, and quality is the median of samples.
   addresses, trusted-scheme rule from the official docs, v10 to v11 migration
   facts, dry-run weights that map to the bt.SetWeights intent, and a read-only
   chaincheck that reads live testnet block height over WebSocket JSON-RPC
-  with no wallet and no transaction.
+  with no wallet and no transaction, and a dryrun verdict that probes
+  localnet, reads testnet, runs the signed scaffold round trip, and
+  records a dated receipt without claiming a registration it did not do.
 - Usability and documentation (15): one-command quickstart verdict, one-command scaffold, doctor findings
   that name the fix, MCP tools so coding agents stop writing removed APIs.
 - Innovation and ecosystem impact (15): the launch kit, conformance check,
@@ -141,6 +147,13 @@ floor sits clear of evaluator noise, and quality is the median of samples.
   chain epoch.
 - The live scan reads a third-party indexer, not the chain. Figures are a
   dated observation and can be re-read by running the command.
+- Subnet registration, neuron registration, and weight setting on a
+  chain are not done yet. `tauway dryrun` proves the reachable parts
+  and labels the rest: on 25 December 2026 it returned PARTIAL with
+  testnet block 8735615 read live, the signed round trip passing, and
+  no localnet answering in that environment. The public testnet
+  faucet is not self-service, so funded testnet registration waits
+  on community test TAO or a local chain with the official image.
 - No external subnet team has adopted Tauway yet. That is the next proof
   that matters. One outside volunteer run is recorded below; a volunteer
   run is not adoption.
@@ -186,6 +199,7 @@ tauway mcp ──> v11 facts and v10 rejection for coding agents
 tauway demo ──> three live local miners, signed requests, weights
 tauway migrate ──> v10 scan findings, reviewed diff, mechanical codemod
 tauway scan ──> live subnet structure read with printed caveats
+tauway dryrun ────> localnet probe, testnet read, signed round trip, receipt
 tauway evidence ──> dated evidence page from real command output
 ```
 

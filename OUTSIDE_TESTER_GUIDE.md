@@ -92,7 +92,7 @@ Expected output of the last command:
 
 ```text
 usage: tauway [-h]
-              {init,doctor,redteam,migrate,scan,quickstart,status-check,chaincheck,evidence,demo,conformance,facts,mcp}
+              {init,doctor,redteam,migrate,scan,quickstart,status-check,chaincheck,dryrun,evidence,demo,conformance,facts,mcp}
               ...
 
 Launch kit for Bittensor v11 subnets: scaffold, sign, score, gate.
@@ -420,6 +420,29 @@ so every quoted figure carries its read date. Your numbers will differ from
 mine because the field moves. That is expected. If you are offline,
 this step fails and that is fine, note it and move on.
 
+## Step 11. Dry-run verdict, about 1 minute
+
+One command probes the localnet endpoint, reads the live testnet,
+runs a fresh scaffold miner and validator against each other, and
+prints one honest verdict with a dated receipt:
+
+```bash
+tauway dryrun --out dryrun-receipt.json
+```
+
+Expected on a machine with no local chain running: verdict PARTIAL,
+localnet not reachable at ws://127.0.0.1:9944, testnet reachable with
+a live block height, signed round trip answer HELLO SUBNET with the
+answer signature verified, and a weight intent simulation labeled not
+sent. PARTIAL is the correct result there, not a failure of the
+guide. It means registration on a chain is still ahead and needs the
+official localnet Docker image or funded test TAO, and the command
+prints the exact next commands. If you do run a local chain, the
+verdict becomes LOCALNET REACHABLE and `tauway dryrun --strict`
+exits zero. No transaction is built, signed, or sent either way, and
+no wallet is touched. Send the receipt file with your feedback if
+you can.
+
 ## Troubleshooting
 
 ### 401 Unauthorized from the miner
@@ -520,7 +543,7 @@ a paragraph about it.
    If not, what did you have to change?
 6. How long did the whole thing take you, honestly?
 7. What is missing for a real subnet? Name the first thing you would
-   need that Tauway does not have: testnet dry run, metagraph wiring,
+   need that Tauway does not have: full localnet registration, metagraph wiring,
    real task and scoring hooks, deployment, something else.
 8. Would you use this in your own subnet project? Why, or why not?
    What would have to change for the answer to become yes?

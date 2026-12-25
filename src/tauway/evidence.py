@@ -46,7 +46,7 @@ letter-spacing:.14em;text-transform:uppercase}
 font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .bar nav a{color:var(--ink);text-decoration:none;padding:6px 2px}
 .bar nav a:hover{color:var(--violet-ink);box-shadow:inset 0 -3px 0 var(--signal)}
-@media(max-width:640px){.bar nav a:nth-child(2){display:none}}
+@media(max-width:640px){.bar{padding:10px 14px;gap:10px}.bar nav{gap:12px;font-size:.74rem;letter-spacing:.04em}.bar nav a:nth-child(2),.bar nav a:nth-child(3){display:none}}
 
 main{max-width:1180px;margin:0 auto;padding:0 20px 72px}
 section{margin-top:64px;scroll-margin-top:76px}
@@ -455,6 +455,7 @@ def build_page(*, outputs: dict, generated_at: str, data: dict = None) -> str:
           '<span class="p">$</span> tauway redteam --gate<br>'
           '<span class="p">$</span> tauway demo<br>'
           '<span class="p">$</span> tauway scan<br>'
+          '<span class="p">$</span> tauway dryrun<br>'
           '<span class="p">$</span> tauway evidence'
           "</div></section>"
         + "<footer>"
@@ -464,8 +465,8 @@ def build_page(*, outputs: dict, generated_at: str, data: dict = None) -> str:
           "ramadhan on 25 December 2026 are recorded there with "
           "their limits; no "
           "external subnet team has adopted "
-          "Tauway yet, and the local node and testnet dry run are "
-          "still ahead. "
+          "Tauway yet. The dryrun verdict on this page labels exactly "
+          "what was proven and what registration step is still ahead. "
           f'<a href="{REPO_URL}">github.com/andiPangeranm142/tauway</a>'
           "</p></footer>"
           "</main>"

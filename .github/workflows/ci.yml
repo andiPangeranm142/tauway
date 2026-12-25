@@ -16,3 +16,5 @@ jobs:
       - run: tauway conformance
       - run: tauway redteam --gate
       - run: tauway demo
+      - run: tauway quickstart
+      - run: tauway status-check

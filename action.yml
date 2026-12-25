@@ -11,6 +11,7 @@ runs:
     - shell: bash
       run: |
         python3 -m pip install --quiet "tauway @ git+https://github.com/${{ github.repository }}.git@${{ github.sha }}" || python3 -m pip install --quiet .
+        tauway conformance
         if [ -n "${{ inputs.scenarios }}" ]; then
           tauway redteam --gate --scenarios "${{ inputs.scenarios }}" --html tauway-report.html | tee -a "$GITHUB_STEP_SUMMARY"
         else

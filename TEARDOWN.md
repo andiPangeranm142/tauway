@@ -112,3 +112,57 @@ no test TAO is available without asking the community. The full localnet
 dry run remains open until Docker or a source build is available in this
 environment; chaincheck proves the chain side answers and names the exact
 endpoint a scaffold targets, and its caveat says so.
+
+## Round 3, 25 Dec 2026
+
+Field re-read from public sources the same day the outside retest
+closed. The proof bar moved again. simnet replays 107 real mainnet
+epochs to chain rounding, runs 72 differential steps against the
+official localnet runtime, and runs three real mainnet subnet
+codebases in CI. localnet-lite replays 133 of 133 mainnet subnet
+epochs, ships on PyPI with trusted publishing, and tests fresh-user
+docs on three operating systems. assay reached 1,149 tests, 20
+commands, PyPI distribution, and a recorder reading 132 subnets
+twice a day with dated findings on real subnets. TaoWire overlaps
+Tauway almost one to one across four languages and predates the
+hackathon, so its eligibility and December progress are the largest
+unknown in the field. tensortape is the most original newcomer:
+recorded validator to miner traffic with signatures redacted before
+disk, offline replay, audit checks, and rescoring gates. Red Team
+Kit shipped a 24 Dec update with a live testnet case study.
+SubtensorGuard, YumaSim, and TensorSim present thinner public proof.
+
+One-standard estimate this round, relevance 25, technical 25,
+Bittensor value 20, usability 15, innovation 15: simnet 95,
+localnet-lite 92, assay 90, TaoWire 89 as an entry with the
+eligibility unknown, tensortape 84, Tauway 81 before this round,
+Red Team Kit 80. These are estimates from public proof, not judge
+scores, and unread proof is scored as absent.
+
+Adopted this round, original code: a dryrun verdict that probes the
+official localnet endpoint, reads live testnet, runs a fresh
+scaffold signed round trip, maps weights to a u16 intent simulation
+labeled not sent, and writes a dated JSON receipt a judge can
+re-run and compare. The receipt pattern adapts the recorded
+evidence idea without copying any rival format. CI now runs
+quickstart and status-check on every push, the composite action
+runs conformance before the red-team gate, and a PyPI trusted
+publishing workflow is prepared with no token in the repository.
+
+Dry-run state, stated plainly: on 25 Dec 2026 the verdict was
+PARTIAL. Testnet block 8735615 with 21 peers was read live, the
+signed round trip answered HELLO SUBNET with the signature verified
+and dry-run weight 1.0, and no localnet answered at
+ws://127.0.0.1:9944 in this environment, where Docker and Podman
+are not installed. Official docs ship the localnet image
+ghcr.io/raofoundation/subtensor-localnet:devnet with a pre-funded
+dev account, and the public testnet faucet is not self-service, so
+funded registration still needs that image on a machine with
+Docker, a source build, or community test TAO. No transaction was
+built, signed, or sent, and no wallet was touched.
+
+Rejected: building a simulated chain against simnet and
+localnet-lite, claiming a PyPI install before the project page is
+live, and calling a read-only probe a registration. The next proof
+that matters is a full localnet registration receipt, then PyPI
+live, then one external subnet team.

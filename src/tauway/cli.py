@@ -4,7 +4,8 @@ import json
 import sys
 from pathlib import Path
 
-from . import (btauth, chaincheck, doctor, ed25519, evidence, history, live,
+from . import (btauth, chaincheck, doctor, dryrun, ed25519, evidence,
+               history, live,
                mcp_server, migrate, quickstart, redteam, scaffold, ss58,
                statuscheck)
 from .demo import render as render_demo
@@ -69,6 +70,16 @@ def main(argv=None) -> int:
     p_chain.add_argument("--network", default="test",
                          choices=["local", "test", "finney"])
     p_chain.add_argument("--endpoint", default=None)
+    p_dry = sub.add_parser(
+        "dryrun", help="dry-run verdict: localnet probe, testnet read, "
+                       "signed round trip, honest receipt")
+    p_dry.add_argument("--out", default=None,
+                       help="write the JSON receipt to this path")
+    p_dry.add_argument("--strict", action="store_true",
+                       help="exit 1 unless a localnet answers")
+    p_dry.add_argument("--local-endpoint", default=None)
+    p_dry.add_argument("--test-endpoint", default=None)
+    p_dry.add_argument("--timeout", type=float, default=20.0)
     p_ev = sub.add_parser("evidence", help="generate the evidence page from real output")
     p_ev.add_argument("--out", default="docs/index.html")
     sub.add_parser("demo", help="run the local miner/validator demo end to end")
@@ -161,6 +172,19 @@ def main(argv=None) -> int:
             return 1
         print(chaincheck.render(result))
         return 0
+    if args.command == "dryrun":
+        result = dryrun.run(timeout=args.timeout,
+                            local_endpoint=args.local_endpoint,
+                            test_endpoint=args.test_endpoint)
+        print(dryrun.render(result))
+        if args.out:
+            dryrun.write_receipt(args.out, result)
+            print(f"receipt written to {args.out}")
+        if result["verdict"] == "FAIL":
+            return 1
+        if args.strict and result["verdict"] != "LOCALNET REACHABLE":
+            return 1
+        return 0
     if args.command == "evidence":
         import datetime
         conformance_ok = conformance()
@@ -191,6 +215,16 @@ def main(argv=None) -> int:
             outputs["Live subnet scan"] = f"scan unavailable at generation: {exc}"
             data["scan"] = outputs["Live subnet scan"]
             incomplete.append("scan")
+        try:
+            dry = dryrun.run()
+            outputs["Dry run"] = dryrun.render(dry)
+            data["dryrun"] = dry
+            if dry["verdict"] == "FAIL":
+                incomplete.append("dryrun")
+        except Exception as exc:
+            outputs["Dry run"] = f"dryrun unavailable at generation: {exc}"
+            data["dryrun"] = outputs["Dry run"]
+            incomplete.append("dryrun")
         page = evidence.build_page(
             outputs=outputs, data=data,
             generated_at=datetime.datetime.now(
