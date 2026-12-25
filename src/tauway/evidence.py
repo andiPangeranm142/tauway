@@ -446,11 +446,12 @@ def build_page(*, outputs: dict, generated_at: str, data: dict = None) -> str:
         + '<section id="reproduce"><div class="sec-head">'
           "<h2>Reproduce it</h2>"
           "<p>Standard library only Python. No account, no key, no "
-          "cost. Clone the repository and every number above is one "
+          "cost. Install from PyPI and every number above is one "
           "command away.</p></div>"
           '<div class="term">'
-          '<span class="c"># from a source checkout</span><br>'
-          '<span class="p">$</span> pip install .<br>'
+          '<span class="c"># from PyPI</span><br>'
+          '<span class="p">$</span> pip install tauway<br>'
+          '<span class="c"># or from a source checkout: pip install .</span><br>'
           '<span class="p">$</span> tauway conformance<br>'
           '<span class="p">$</span> tauway redteam --gate<br>'
           '<span class="p">$</span> tauway demo<br>'

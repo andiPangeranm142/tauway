@@ -176,7 +176,7 @@ class GuideAndReadme(unittest.TestCase):
         cls.readme = (ROOT / "README.md").read_text()
 
     def test_install_comes_before_quickstart(self):
-        install = self.guide.index("pip install git+")
+        install = self.guide.index("pip install tauway")
         quickstart = self.guide.index("tauway quickstart")
         self.assertLess(install, quickstart)
 

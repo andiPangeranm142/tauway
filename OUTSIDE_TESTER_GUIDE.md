@@ -20,8 +20,8 @@ Links:
 
 Honest limits before you start:
 
-- Tauway is not on PyPI yet. Install from git, exactly as written below.
-  If a command anywhere says `pip install tauway`, that is wrong today.
+- Tauway is on PyPI. Install it with `pip install tauway`, exactly as
+  written below.
 - Everything in this guide runs locally. No chain transaction is sent, no
   wallet is needed, no API key, and nothing costs money.
 - Weights are dry-run only. Tauway never sends a chain transaction.
@@ -68,17 +68,17 @@ https://www.python.org/downloads/ and use that interpreter everywhere
 below. On Windows, `python` often replaces `python3`, and the Python
 launcher `py -3.12` is the safest way to pick a version.
 
-## Step 1. Install from git, about 3 minutes
+## Step 1. Install from PyPI, about 3 minutes
 
 Create a clean folder and a virtual environment, then install Tauway
-from the public repository:
+from PyPI:
 
 ```bash
 mkdir tauway-test
 cd tauway-test
 python3 -m venv .venv
 source .venv/bin/activate
-pip install git+https://github.com/andiPangeranm142/tauway
+pip install tauway
 tauway --help
 ```
 
@@ -495,14 +495,13 @@ binary by path: `.venv/bin/tauway demo`. On Windows:
 
 ### pip install fails or hangs
 
-- Check your internet connection. The install clones from GitHub.
+- Check your internet connection. The install downloads from PyPI.
 - Behind a proxy, pip needs your proxy settings. This is the most
   common corporate-network failure.
-- Very old pip can struggle with git installs. Upgrade inside the
-  venv: `pip install --upgrade pip`, then retry step 1.
-- If pip says the package is not found on PyPI, you typed
-  `pip install tauway`. Tauway is not on PyPI yet. Use the full git
-  URL from step 1.
+- Very old pip can struggle with current package metadata. Upgrade
+  inside the venv: `pip install --upgrade pip`, then retry step 1.
+- If pip says the package is not found, check the spelling:
+  `pip install tauway`, exactly as in step 1.
 
 ### Bittensor SDK not installed
 
@@ -514,7 +513,7 @@ guesses a crypto scheme. If you want to test that path anyway, install
 the extra and tell me how it went:
 
 ```bash
-pip install "tauway[chain] @ git+https://github.com/andiPangeranm142/tauway"
+pip install "tauway[chain]"
 ```
 
 That pulls the official Bittensor SDK, which is a much bigger install.

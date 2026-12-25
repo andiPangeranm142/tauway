@@ -30,9 +30,7 @@ local development.
 ## Quickstart
 
 ```bash
-pip install .  # from a source checkout; PyPI release pending, trusted
-               # publishing workflow prepared, not live until the PyPI
-               # project page is verified
+pip install tauway
 tauway quickstart
 tauway init my-subnet
 tauway doctor my-subnet
@@ -50,6 +48,7 @@ tauway evidence --out docs/index.html
 From a source checkout instead:
 
 ```bash
+pip install .
 PYTHONPATH=src python3 -m tauway demo
 PYTHONPATH=src python3 -m unittest discover -s tests
 ```
@@ -76,7 +75,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 | Live structural scan | Working | tauway scan read 143 subnets from the free public Taoswap API on 25 December 2026, 27 under 1000 TAO pool liquidity on that date, with caveats printed; figures are always quoted with their read date |
 | Evidence page | Working | tauway evidence generates docs/index.html from real command output, dated, no external assets |
 | Dry-run verdict | Working, partial by design | `tauway dryrun` probes the localnet endpoint, reads live testnet, runs a fresh scaffold signed round trip, maps weights to a u16 intent simulation, and writes a dated JSON receipt; on 25 December 2026 it read testnet block 8735615 with 21 peers and returned PARTIAL because no localnet answered in that environment, with the exact official Docker command named as the next step |
-| Package | Working | Wheel tauway-0.2.0 builds and installs clean; console script and pytest plugin entry points verified |
+| Package | Working | pip install tauway from PyPI, version 0.2.0, installed in a clean venv with tauway quickstart PASS on 25 December 2026; wheel, console script, and pytest plugin entry points verified |
 
 Red-team results, deterministic and offline:
 
@@ -101,10 +100,10 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 
 ## Judging highlights
 
-- Problem relevance and usefulness (25): v11 removed the networking stack and
+- Usefulness and developer experience (20): v11 removed the networking stack and
   the template is archived, so the launch path itself is the problem. Tauway
   is that path, end to end, in one command.
-- Technical quality and reliability (25): standard library only core, 60 automated
+- Technical implementation and code quality (30): standard library only core, 60 automated
   tests in the suite. The documented unittest command
   (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 54 of
   them, 53 passing and one sr25519 test skipped without the official
@@ -115,16 +114,16 @@ floor sits clear of evaluator noise, and quality is the median of samples.
   against the official signed-requests test vector, failure
   paths tested for replay, stale, tampered, wrong receiver, and untrusted
   sender.
-- Bittensor-specific value (20): btauth/1 wire format byte for byte, SS58
+- Bittensor integration depth (25): btauth/1 wire format byte for byte, SS58
   addresses, trusted-scheme rule from the official docs, v10 to v11 migration
   facts, dry-run weights that map to the bt.SetWeights intent, and a read-only
   chaincheck that reads live testnet block height over WebSocket JSON-RPC
   with no wallet and no transaction, and a dryrun verdict that probes
   localnet, reads testnet, runs the signed scaffold round trip, and
   records a dated receipt without claiming a registration it did not do.
-- Usability and documentation (15): one-command quickstart verdict, one-command scaffold, doctor findings
+- Documentation and usability (15): one-command quickstart verdict, one-command scaffold, doctor findings
   that name the fix, MCP tools so coding agents stop writing removed APIs.
-- Innovation and ecosystem impact (15): the launch kit, conformance check,
+- Innovation and originality (10): the launch kit, conformance check,
   incentive gate, and agent guardrail ship as one product instead of four
   separate tools a subnet team must stitch together.
 

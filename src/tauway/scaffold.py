@@ -185,7 +185,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install git+https://github.com/andiPangeranm142/tauway
+      - run: pip install tauway
       - run: tauway doctor .
       - run: tauway redteam --gate
 '''
@@ -200,7 +200,7 @@ scores answers with the hardened policy, and prints dry-run weights.
 ## Run locally
 
 ```bash
-pip install git+https://github.com/andiPangeranm142/tauway
+pip install tauway
 # 1. print the validator hotkey the miner must trust:
 python validator.py --print-hotkey
 # 2. start the miner trusting that hotkey (it prints its own hotkey):

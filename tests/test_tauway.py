@@ -172,9 +172,9 @@ class ScaffoldDoctorTests(unittest.TestCase):
             readme = (root / "README.md").read_text()
             validator = (root / "validator.py").read_text()
             ci = (root / ".github/workflows/tauway-gate.yml").read_text()
-            # PyPI release is pending, so no surface may claim pip install tauway.
-            self.assertNotIn("pip install tauway", readme)
-            self.assertNotIn("pip install tauway", ci)
+            # Tauway is live on PyPI, so the scaffold installs from there.
+            self.assertIn("pip install tauway", readme)
+            self.assertIn("pip install tauway", ci)
             # The miner only trusts configured validators, so the user must be
             # able to learn the validator hotkey before starting it.
             self.assertIn("--print-hotkey", validator)

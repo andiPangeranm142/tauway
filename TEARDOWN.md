@@ -5,9 +5,14 @@ with original Tauway code, names, text, and design. No rival code, copy, or
 visual identity is reused. Licenses noted where verified; where a license was
 not verified, nothing is copied and only the public feature pattern is judged.
 
-Scoring lens, official Track 2 criteria: problem relevance and usefulness 25,
-technical quality and reliability 25, Bittensor-specific value 20, usability
-and documentation 15, innovation and ecosystem impact 15.
+Scoring lens, official Track 2 criteria verified live on HackQuest
+25 Dec 2026, Prizes and Judging tab: technical implementation and code
+quality 30, Bittensor integration depth 25, usefulness and developer
+experience 20, documentation and usability 15, innovation and
+originality 10. Prizes Track 2: $2,000 / $1,000 / $500. The Overview tab
+lists generic weights 25/25/25/25 and names community voting as a
+factor, an unresolved inconsistency on the official page. Demo video
+maximum 3 minutes.
 
 ## assay (MIT, on PyPI)
 
@@ -132,8 +137,9 @@ disk, offline replay, audit checks, and rescoring gates. Red Team
 Kit shipped a 24 Dec update with a live testnet case study.
 SubtensorGuard, YumaSim, and TensorSim present thinner public proof.
 
-One-standard estimate this round, relevance 25, technical 25,
-Bittensor value 20, usability 15, innovation 15: simnet 95,
+One-standard estimate this round under the earlier lens, since
+corrected to technical 30, Bittensor integration 25, usefulness 20,
+documentation 15, innovation 10 with the same ordering: simnet 95,
 localnet-lite 92, assay 90, TaoWire 89 as an entry with the
 eligibility unknown, tensortape 84, Tauway 81 before this round,
 Red Team Kit 80. These are estimates from public proof, not judge
@@ -146,8 +152,9 @@ labeled not sent, and writes a dated JSON receipt a judge can
 re-run and compare. The receipt pattern adapts the recorded
 evidence idea without copying any rival format. CI now runs
 quickstart and status-check on every push, the composite action
-runs conformance before the red-team gate, and a PyPI trusted
-publishing workflow is prepared with no token in the repository.
+runs conformance before the red-team gate, and Tauway is live on
+PyPI through trusted publishing with no token in the repository,
+pip install tauway verified in a clean venv on 25 Dec 2026.
 
 Dry-run state, stated plainly: on 25 Dec 2026 the verdict was
 PARTIAL. Testnet block 8735615 with 21 peers was read live, the
@@ -162,7 +169,6 @@ Docker, a source build, or community test TAO. No transaction was
 built, signed, or sent, and no wallet was touched.
 
 Rejected: building a simulated chain against simnet and
-localnet-lite, claiming a PyPI install before the project page is
-live, and calling a read-only probe a registration. The next proof
-that matters is a full localnet registration receipt, then PyPI
-live, then one external subnet team.
+localnet-lite, and calling a read-only probe a registration. PyPI
+is live. The next proof that matters is a full localnet
+registration receipt, then one external subnet team.

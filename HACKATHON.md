@@ -3,15 +3,22 @@
 Contest: 2026 Bittensor Global Hackathon, Track 2 Developer Tools and Infrastructure.
 Final deadline: 19 Jan 2027 22:59 WIB (roster lock 23:59 UTC+8).
 Checkpoint 2: 22 Dec 2026 22:59 WIB, Typeform progress, blockers, next steps.
-Prizes Track 2: $2,000 / $1,000 / $500. Header pool $17,000, listed places sum
-to $12,000, remaining $5,000 unexplained on the prizes tab.
+Prizes Track 2, verified live 25 Dec 2026: $2,000 / $1,000 / $500, pool
+$3,500, 3 winning teams. Header pool $17,000.
 
-Judging criteria Track 2: problem relevance and usefulness 25, technical
-quality and reliability 25, Bittensor-specific value 20, usability and
-documentation 15, innovation and ecosystem impact 15.
+Judging criteria Track 2, verified live on HackQuest 25 Dec 2026,
+Prizes and Judging tab: technical implementation and code quality 30,
+Bittensor integration depth 25, usefulness and developer experience 20,
+documentation and usability 15, innovation and originality 10. The
+Overview tab on the same page lists generic weights instead, technical
+execution 25, Bittensor integration 25, usefulness and impact 25,
+presentation and documentation 25, and names community voting as a
+factor. That inconsistency is official and unresolved; the track level
+tab is the specific one. Demo video maximum 3 minutes.
 
-Deliverables: open-source repository, working prototype, demo video, short
-pitch. No live presentation requirement found on the official page.
+Deliverables: public GitHub repository, working prototype or live demo,
+demo video maximum 3 minutes, README with setup instructions, one track
+only. No live presentation requirement found on the official page.
 
 ## Phases
 
@@ -23,10 +30,10 @@ pitch. No live presentation requirement found on the official page.
 - [x] UI direction: CLI first, terminal ledger identity, no web dashboard
 - [x] Build: standard library only Python, 23 tests passing, demo end to end
 - [x] Evolution upgrade: field teardown in TEARDOWN.md, signed answers, persistent replay store, sr25519 end to end, validator-side red team, migrate codemod, pytest fixtures, live scan, evidence page, wheel verified
-- [ ] Polish and freeze: local node and testnet dry run, external user feedback
+- [ ] Polish and freeze: full localnet registration receipt, external subnet team adoption
 - [x] README: proof table, judging highlights, honest limits
 - [ ] Pitch story and slides
-- [ ] Demo video: MuxPort method, Andi voice clone at natural tempo, frame QA
+- [ ] Demo video, maximum 3 minutes: MuxPort method, Andi voice clone at natural tempo, frame QA
 - [x] Deployment: evidence page live at tauway.pages.dev on Cloudflare Pages
 - [x] Repository: public at github.com/andiPangeranm142/tauway
 - [ ] Submission: HackQuest form, only on explicit approval from Andi
