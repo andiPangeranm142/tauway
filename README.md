@@ -75,7 +75,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 | Live structural scan | Working | tauway scan read 143 subnets from the free public Taoswap API on 25 December 2026, 27 under 1000 TAO pool liquidity on that date, with caveats printed; figures are always quoted with their read date |
 | Evidence page | Working | tauway evidence generates docs/index.html from real command output, dated, no external assets |
 | Dry-run verdict | Working, partial by design | `tauway dryrun` probes the localnet endpoint, reads live testnet, runs a fresh scaffold signed round trip, maps weights to a u16 intent simulation, and writes a dated JSON receipt; on 25 December 2026 it read testnet block 8735615 with 21 peers and returned PARTIAL because no localnet answered in that environment, with the exact official Docker command named as the next step |
-| Package | Working | pip install tauway from PyPI, version 0.2.0, installed in a clean venv with tauway quickstart PASS on 25 December 2026; wheel, console script, and pytest plugin entry points verified |
+| Package | Working | pip install tauway from PyPI, version 0.2.1, installed in a clean venv with tauway quickstart PASS on 25 December 2026; wheel, console script, and pytest plugin entry points verified |
 
 Red-team results, deterministic and offline:
 
