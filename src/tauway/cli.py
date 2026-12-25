@@ -121,6 +121,13 @@ def main(argv=None) -> int:
         diff = migrate.apply(args.path, dry_run=not args.apply)
         if diff:
             print(diff)
+            print("warning: mechanical rewrites become TODO placeholders "
+                  "(tauway_miner_server / tauway_validator_client). The "
+                  "migrated file does not run until you replace each "
+                  "placeholder with a real HTTP miner or signed HTTP "
+                  "client, for example from tauway init. A rescan "
+                  "reporting 0 findings only means no removed v10 "
+                  "patterns remain, not that the file runs.")
         print(f"migrate: {len(findings)} finding(s), "
               + ("applied" if args.apply else "dry run, nothing written"))
         return 0
@@ -167,6 +174,7 @@ def main(argv=None) -> int:
         }
         data = {"conformance": conformance_ok, "redteam": report,
                 "demo": demo}
+        incomplete = []
         try:
             chain = chaincheck.check("test")
             outputs["Chain check"] = chaincheck.render(chain)
@@ -174,6 +182,7 @@ def main(argv=None) -> int:
         except Exception as exc:
             outputs["Chain check"] = f"chaincheck unavailable at generation: {exc}"
             data["chaincheck"] = outputs["Chain check"]
+            incomplete.append("chaincheck")
         try:
             scan = live.summarize(live.fetch())
             outputs["Live subnet scan"] = live.render(scan)
@@ -181,6 +190,7 @@ def main(argv=None) -> int:
         except Exception as exc:
             outputs["Live subnet scan"] = f"scan unavailable at generation: {exc}"
             data["scan"] = outputs["Live subnet scan"]
+            incomplete.append("scan")
         page = evidence.build_page(
             outputs=outputs, data=data,
             generated_at=datetime.datetime.now(
@@ -189,6 +199,13 @@ def main(argv=None) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
         print(f"evidence page written to {out}")
+        if incomplete:
+            print("evidence incomplete: " + ", ".join(incomplete)
+                  + " unavailable at generation; the page marks the "
+                    "missing sections and this command exits non-zero "
+                    "so CI cannot ship it as complete evidence.",
+                  file=sys.stderr)
+            return 1
         return 0
     if args.command == "demo":
         print(render_demo(run_demo()))

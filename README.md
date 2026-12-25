@@ -58,7 +58,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 | btauth/1 payload, sign, verify | Working | `tauway conformance` verifies the official ed25519 test vector from the Bittensor docs |
 | Replay, freshness, receiver binding, trusted scheme | Working | Unit tests cover replay, stale nonce, wrong receiver, untrusted sender, tampered body |
 | Caller policy with allowlist and rate cap | Working | Unit test plus live demo rejection of unsigned and replayed requests |
-| Subnet scaffold | Working | `tauway init` creates miner, validator, scoring, tests, CI workflow; the scaffolded miner and validator run against each other locally |
+| Subnet scaffold | Working | `tauway init` creates miner, validator, scoring, tests, CI workflow; the scaffolded miner signs its answers bound to the request nonce and the validator verifies the signature before scoring, rejecting unsigned answers; both run against each other locally |
 | Doctor preflight | Working | Passes a fresh scaffold, fails a project containing bt.Axon with the v11 replacement named |
 | Incentive red-team gate | Working | Measured table below; exit code 1 when hardened scoring leaks past a threshold |
 | MCP server for coding agents | Working | stdio JSON-RPC with v11_facts, check_code, redteam_gate, scaffold_plan tools |
@@ -70,7 +70,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 | Scenario files and reports | Working | JSON scenario files extend the suite; Markdown and self-contained HTML reports; composite GitHub Action in action.yml |
 | v10 to v11 migration | Working | Scan names Axon, Dendrite, Synapse, set_weights and more with replacements; apply shows a diff, rewrites mechanical cases, idempotent |
 | Pytest fixtures | Working | tauway_hotkey, tauway_signed_request, tauway_nonce_store, verified from an installed wheel |
-| Live structural scan | Working | tauway scan reads 141 subnets from the free public Taoswap API, 25 under 1000 TAO pool liquidity at last read, with caveats printed |
+| Live structural scan | Working | tauway scan read 143 subnets from the free public Taoswap API on 25 December 2026, 27 under 1000 TAO pool liquidity on that date, with caveats printed; figures are always quoted with their read date |
 | Evidence page | Working | tauway evidence generates docs/index.html from real command output, dated, no external assets |
 | Package | Working | Wheel tauway-0.2.0 builds and installs clean; console script and pytest plugin entry points verified |
 
@@ -100,8 +100,8 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 - Problem relevance and usefulness (25): v11 removed the networking stack and
   the template is archived, so the launch path itself is the problem. Tauway
   is that path, end to end, in one command.
-- Technical quality and reliability (25): standard library only core, 42 automated
-  tests in the suite (41 passing here, one sr25519 test runs with the
+- Technical quality and reliability (25): standard library only core, 55 automated
+  tests in the suite (54 passing here, one sr25519 test runs with the
   official SDK installed), a status-check gate that fails when README
   numbers drift from the code, conformance
   against the official signed-requests test vector, failure
@@ -138,7 +138,30 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 - The live scan reads a third-party indexer, not the chain. Figures are a
   dated observation and can be re-read by running the command.
 - No external subnet team has adopted Tauway yet. That is the next proof
-  that matters.
+  that matters. One outside volunteer run is recorded below; a volunteer
+  run is not adoption.
+
+## Outside volunteer run, 25 December 2026
+
+An outside volunteer, maskur ramadhan, ran the full outside tester guide
+from a clean install of commit 298dcf1 on 25 December 2026: quickstart
+PASS, demo honest 1.000 with copier and lazy 0.000, conformance PASS,
+red-team hardened 0.000 across all ten scenarios, scaffold miner and
+validator round trip HELLO SUBNET with dry-run weight 1.0, doctor,
+migrate, MCP, facts, evidence generation, and a live scan reading
+143 subnets with 27 under 1000 TAO pool liquidity on 25 December 2026.
+Evidence images from that run, screenshots of the locally generated
+evidence page rather than of tauway.pages.dev, are at
+https://tauway-evidence-maskur-ramadhan.netlify.app/
+
+The run found eight issues, all fixed after it: guide step order, stale
+expected help output, MCP version drift, evidence generation exiting
+zero with a failed chaincheck, scaffold answers not yet signed, migrate
+TODO placeholders not warned about, undated scan figures, and fixed
+development hotkeys not stated in the guide. The volunteer judged Tauway
+usable as a starting scaffold and red-team gate, not yet
+production-ready, mainly pending a testnet dry run. That judgment stands
+as recorded.
 
 ## Architecture
 

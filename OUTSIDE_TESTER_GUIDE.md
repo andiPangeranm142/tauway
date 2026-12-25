@@ -31,19 +31,13 @@ Honest limits before you start:
 - Sr25519 needs the optional chain extra with the official Bittensor SDK.
   This guide does not need it. Without the extra, Tauway refuses sr25519
   with a clear error instead of guessing a scheme.
-- No external subnet team has adopted Tauway yet. Your run is the test.
+- One outside volunteer run is recorded in the README (25 December 2026).
+  No external subnet team has adopted Tauway yet. Your run is still a test,
+  not an adoption claim.
 
 Total time: about 20 minutes if nothing breaks, 30 if something does.
 Please keep notes as you go. The feedback questions are at the end, and
 the most useful answer is the exact step where you got confused.
-
-## Step 0: one-command verdict (1 minute)
-
-```bash
-tauway quickstart
-```
-
-Expected: conformance PASS, demo weights honest 1.000 copier 0.000 lazy 0.000, red-team gate PASS, scaffold plus doctor PASS, ending with QUICKSTART PASS. If any line fails, copy the exact output into your feedback. Then continue below for the step-by-step path.
 
 ## Step 0. Prerequisites, about 2 minutes
 
@@ -98,7 +92,7 @@ Expected output of the last command:
 
 ```text
 usage: tauway [-h]
-              {init,doctor,redteam,migrate,scan,evidence,demo,conformance,facts,mcp}
+              {init,doctor,redteam,migrate,scan,quickstart,status-check,chaincheck,evidence,demo,conformance,facts,mcp}
               ...
 
 Launch kit for Bittensor v11 subnets: scaffold, sign, score, gate.
@@ -116,6 +110,17 @@ git clone https://github.com/andiPangeranm142/tauway.git
 
 That clone takes about 2 seconds. You do not need it for the rest of
 this guide.
+
+Now the one-command verdict, about 1 minute:
+
+```bash
+tauway quickstart
+```
+
+Expected: conformance PASS, demo weights honest 1.000 copier 0.000 lazy
+0.000, red-team gate PASS, scaffold plus doctor PASS, ending with
+QUICKSTART PASS. If any line fails, copy the exact output into your
+feedback. Then continue below for the step-by-step path.
 
 ## Step 2. Run the demo, about 1 minute
 
@@ -238,6 +243,13 @@ python validator.py --print-hotkey
 Expected output: one SS58 address on its own line, starting with `5`.
 Copy it exactly. You will paste it in the next step.
 
+Both scaffold hotkeys are fixed development identities: the validator
+seed and the miner seed are constants in the generated code, so every
+fresh scaffold prints the same two addresses, and the validator address
+matches the demo validator in step 2. That is deliberate for a local
+test and unsafe anywhere else. Before testnet, replace both seeds with
+real hotkeys from the official SDK wallet.
+
 ### 6b. Start the miner trusting that hotkey
 
 In the same terminal, replace `<validator-hotkey>` with the address
@@ -270,9 +282,13 @@ python validator.py --miner-hotkey <miner-hotkey>
 ```
 
 Expected output: the validator reports the miner answer
-`HELLO SUBNET` and a dry-run weight of `1.0`. No chain transaction is
-sent. If you see that, the full signed request and signed answer round
-trip works on your machine.
+`HELLO SUBNET`, `"answer_signature_verified": true`, and a dry-run
+weight of `1.0`. No chain transaction is sent. The miner signs its
+answer bound to the request nonce and sender, and the validator
+verifies that signature before scoring; an unsigned or wrongly signed
+answer is rejected with an error and nothing is scored. If you see
+that output, the full signed request and signed answer round trip
+works on your machine.
 
 When you are done, stop the miner with Ctrl+C in its terminal.
 
@@ -320,8 +336,17 @@ tauway migrate v10-example --apply
 tauway migrate v10-example
 ```
 
-Expected output: the apply run rewrites the mechanical cases, and the
-second scan reports no remaining findings for those patterns. Running
+Read this before you apply: the mechanical rewrites become TODO
+placeholders, `tauway_miner_server()` and `tauway_validator_client()`,
+which are not defined anywhere. The migrated file does not run until
+you replace each placeholder with a real HTTP miner or signed HTTP
+client, for example from `tauway init`. The command prints that
+warning, and the migrated file carries it in its header.
+
+Expected output: the apply run rewrites the mechanical cases and
+prints the TODO warning, and the second scan reports no remaining
+findings for those patterns. Zero findings only means no removed v10
+patterns remain. It does not mean the migrated file runs. Running
 apply twice is safe. It is idempotent. Real v10 code will have cases
 Tauway cannot rewrite mechanically. If you have an old subnet lying
 around, running the scan on it and sending me the report would be
@@ -365,6 +390,15 @@ Generate the evidence page from real command output on your machine:
 tauway evidence --out my-evidence.html
 ```
 
+Evidence generation also runs a read-only testnet chaincheck over
+WebSocket JSON-RPC: it reads the live testnet block height and peer
+count, builds and sends no transaction, and touches no wallet. That
+needs internet and can take up to about 20 seconds. If the chaincheck
+or the scan below is unavailable, the page still writes with the
+missing section marked unavailable at generation, the command prints
+an evidence incomplete warning, and it exits non-zero so nobody ships
+that page as complete evidence.
+
 Expected output: a confirmation line, and `my-evidence.html` exists as
 one self-contained file with no external assets. Open it in a browser.
 The figures should match what you saw in steps 2 to 4, with a fresh
@@ -377,9 +411,10 @@ free public third-party indexer, not the chain:
 tauway scan
 ```
 
-Expected output: a dated read of the subnet field, 141 subnets at last
-read, how many sit under 1000 TAO of pool liquidity, the largest pool,
-and printed caveats about the indexer. Your numbers will differ from
+Expected output: a dated read of the subnet field, 143 subnets read on
+25 December 2026 with 27 under 1000 TAO of pool liquidity, the largest
+pool, and printed caveats about the indexer. Scan figures move fast,
+so every quoted figure carries its read date. Your numbers will differ from
 mine because the field moves. That is expected. If you are offline,
 this step fails and that is fine, note it and move on.
 

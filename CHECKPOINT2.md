@@ -1,5 +1,9 @@
 # Checkpoint 2 draft
 
+Historical draft as submitted in December 2026. Figures below are dated
+to that submission. Current state, including the outside volunteer run
+of 25 December 2026, is in README.md.
+
 Project: Tauway, a launch kit for Bittensor v11 subnets.
 Track: Developer Tools and Infrastructure.
 

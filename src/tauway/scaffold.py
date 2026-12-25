@@ -13,7 +13,7 @@ import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from tauway import btauth, ed25519, ss58
+from tauway import btauth, ed25519, responses, ss58
 
 # Local development identity. On testnet/mainnet, load your real hotkey from
 # the official SDK wallet and configure trusted validator schemes from the
@@ -45,15 +45,26 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(403, {"error": "caller not allowed or rate limited"})
         request = json.loads(body or b"{}")
         answer = transform(request.get("prompt", ""))
-        self._send(200, {"answer": answer,
-                         "answer_hash": hashlib.sha256(answer.encode()).hexdigest(),
-                         "miner": HOTKEY})
-
-    def _send(self, status, payload):
+        payload = {"answer": answer,
+                   "answer_hash": hashlib.sha256(answer.encode()).hexdigest(),
+                   "miner": HOTKEY}
         data = json.dumps(payload).encode()
+        # Sign the answer bound to this exact request: status, body hash,
+        # request nonce, and request sender. A captured answer cannot be
+        # replayed into another round or tampered with on the path.
+        signature = responses.sign_response(
+            seed=SEED, responder=HOTKEY, status=200, body=data,
+            request_nonce=int(self.headers["X-Bittensor-Nonce"]),
+            request_sender=caller)
+        self._send(200, data, signature)
+
+    def _send(self, status, payload, extra_headers=None):
+        data = payload if isinstance(payload, bytes) else json.dumps(payload).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
+        for name, value in (extra_headers or {}).items():
+            self.send_header(name, value)
         self.end_headers()
         self.wfile.write(data)
 
@@ -79,7 +90,7 @@ import os
 import time
 import urllib.request
 
-from tauway import btauth, ed25519, ss58
+from tauway import btauth, ed25519, responses, ss58
 from scoring import hardened_score, to_weights, Response
 
 SEED = bytes.fromhex(os.environ.get("VALIDATOR_SEED_HEX", "07" * 32))
@@ -94,7 +105,21 @@ def query_miner(url: str, miner_hotkey: str, prompt: str, challenge: str) -> dic
     request = urllib.request.Request(url + "/task", data=body, headers=headers,
                                      method="POST")
     with urllib.request.urlopen(request, timeout=10) as response:
-        return json.loads(response.read())
+        raw = response.read()
+        status = response.status
+        answer_headers = dict(response.headers)
+    # Reject unsigned or wrongly signed answers before scoring anything.
+    # The signature must bind this exact request nonce and sender.
+    if not responses.verify_response(
+            answer_headers, body=raw, status=status, responder=miner_hotkey,
+            request_nonce=int(headers["X-Bittensor-Nonce"]),
+            request_sender=HOTKEY):
+        raise SystemExit(
+            "error: miner answer signature missing or invalid; "
+            "refusing to score an unsigned answer")
+    result = json.loads(raw)
+    result["answer_signature_verified"] = True
+    return result
 
 
 if __name__ == "__main__":
@@ -118,8 +143,10 @@ if __name__ == "__main__":
                           challenge=challenge,
                           quality_samples=[quality] * 3, arrived=0.0)]
     weights = to_weights(hardened_score(responses, challenge=challenge))
-    print(json.dumps({"answer": result.get("answer"), "weights_dry_run": weights},
-                     indent=2))
+    print(json.dumps({"answer": result.get("answer"),
+                      "answer_signature_verified":
+                          result.get("answer_signature_verified", False),
+                      "weights_dry_run": weights}, indent=2))
 '''
 
 _SCORING = '''"""Hardened scoring for this subnet. Keep the four defenses intact:
@@ -166,8 +193,9 @@ jobs:
 _README = '''# {name}
 
 A Bittensor v11 subnet built with Tauway. The miner serves plain HTTP and
-verifies btauth/1 signed requests. The validator signs requests, scores
-answers with the hardened policy, and prints dry-run weights.
+verifies btauth/1 signed requests and signs its answers bound to the
+request nonce. The validator signs requests, verifies answer signatures,
+scores answers with the hardened policy, and prints dry-run weights.
 
 ## Run locally
 

@@ -31,6 +31,9 @@ PATTERNS = [
 _HEADER = (
     "# Migrated toward Bittensor v11 by tauway migrate. Review every change.\n"
     "# Removed v10 networking is replaced by signed HTTP: see tauway.btauth.\n"
+    "# WARNING: TODO placeholders below are not runnable code. This file\n"
+    "# does not run until you replace each placeholder with a real HTTP\n"
+    "# miner or signed HTTP client, for example from tauway init.\n"
 )
 
 
