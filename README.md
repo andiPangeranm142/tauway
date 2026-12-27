@@ -2,6 +2,7 @@
 
 Evidence site: https://tauway.pages.dev
 Repository: https://github.com/andiPangeranm142/tauway
+Demo video: https://www.youtube.com/watch?v=KOboFYS03qM
 
 Tauway is a launch kit for Bittensor v11 subnets. Bittensor 11 removed the
 Axon, Dendrite, and Synapse networking stack and replaced it with btauth/1
