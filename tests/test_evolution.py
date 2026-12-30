@@ -212,7 +212,7 @@ class EvidenceTest(unittest.TestCase):
         for view in ("overview", "gate", "demo", "field", "start"):
             self.assertIn(f'id="view-{view}"', html)
             self.assertIn(f'href="#{view}"', html)
-        self.assertIn("https://www.youtube.com/watch?v=KOboFYS03qM", html)
+        self.assertIn("https://www.youtube.com/watch?v=aeaNWf2JcNo", html)
         self.assertIn("https://pypi.org/project/tauway/", html)
         self.assertIn("pip install tauway", html)
         self.assertEqual(html.count("Open the repository"), 0)

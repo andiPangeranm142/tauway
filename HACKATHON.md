@@ -34,7 +34,7 @@ only. No live presentation requirement found on the official page.
 - [ ] External subnet team adoption
 - [x] README: proof table, judging highlights, honest limits
 - [ ] Pitch story and slides
-- [x] Demo video, maximum 3 minutes: https://www.youtube.com/watch?v=KOboFYS03qM
+- [x] Demo video, maximum 3 minutes: https://www.youtube.com/watch?v=aeaNWf2JcNo
 - [x] Deployment: evidence page live at tauway.pages.dev on Cloudflare Pages
 - [x] Repository: public at github.com/andiPangeranm142/tauway
 - [x] Submission: HackQuest final submitted 25 December 2026, editable until 19 January 2027 22:59 WIB

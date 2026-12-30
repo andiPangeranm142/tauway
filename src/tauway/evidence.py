@@ -14,7 +14,7 @@ import html
 
 REPO_URL = "https://github.com/andiPangeranm142/tauway"
 PYPI_URL = "https://pypi.org/project/tauway/"
-VIDEO_URL = "https://www.youtube.com/watch?v=KOboFYS03qM"
+VIDEO_URL = "https://www.youtube.com/watch?v=aeaNWf2JcNo"
 
 _STYLE = """
 :root{
