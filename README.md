@@ -75,7 +75,8 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 | Pytest fixtures | Working | tauway_hotkey, tauway_signed_request, tauway_nonce_store, verified from an installed wheel |
 | Live structural scan | Working | tauway scan read 143 subnets from the free public Taoswap API on 25 December 2026, 27 under 1000 TAO pool liquidity on that date, with caveats printed; figures are always quoted with their read date |
 | Evidence page | Working | tauway evidence generates docs/index.html from real command output, dated, no external assets |
-| Dry-run verdict | Working, partial by design | `tauway dryrun` probes the localnet endpoint, reads live testnet, runs a fresh scaffold signed round trip, maps weights to a u16 intent simulation, and writes a dated JSON receipt; on 25 December 2026 it read testnet block 8735615 with 21 peers and returned PARTIAL because no localnet answered in that environment, with the exact official Docker command named as the next step |
+| Dry-run verdict | Working | `tauway dryrun` probes the localnet endpoint, reads live testnet, runs a fresh scaffold signed round trip, maps weights to a u16 intent simulation, and writes a dated JSON receipt |
+| Localnet registration | Working, proven 30 December 2026 | Against the official `ghcr.io/raofoundation/subtensor-localnet:devnet` chain, funded from the public dev account Alice: subnet netuid 2 registered at block 95, start_call at block 100, validator uid 1 and miner uid 2 burned-registered, validator staked, weights set at block 369, miner weight 1.0 read back from chain storage at block 373. Dated receipt: `localnet-receipt.json`; rerun with `scripts/localnet_receipt.py` or the Localnet registration receipt GitHub workflow |
 | Package | Working | pip install tauway from PyPI, version 0.2.1, installed in a clean venv with tauway quickstart PASS on 25 December 2026; wheel, console script, and pytest plugin entry points verified |
 
 Red-team results, deterministic and offline:
@@ -147,13 +148,13 @@ floor sits clear of evaluator noise, and quality is the median of samples.
   chain epoch.
 - The live scan reads a third-party indexer, not the chain. Figures are a
   dated observation and can be re-read by running the command.
-- Subnet registration, neuron registration, and weight setting on a
-  chain are not done yet. `tauway dryrun` proves the reachable parts
-  and labels the rest: on 25 December 2026 it returned PARTIAL with
-  testnet block 8735615 read live, the signed round trip passing, and
-  no localnet answering in that environment. The public testnet
-  faucet is not self-service, so funded testnet registration waits
-  on community test TAO or a local chain with the official image.
+- Subnet registration, neuron registration, and weight setting are
+  proven on a local chain with the official localnet image (netuid 2,
+  validator uid 1, miner uid 2, miner weight 1.0 read back at block
+  373 on 30 December 2026; receipt in `localnet-receipt.json`). They
+  are not proven on the public testnet: the testnet faucet is not
+  self-service, so funded testnet registration still waits on
+  community test TAO. No mainnet transaction has been sent.
 - No external subnet team has adopted Tauway yet. That is the next proof
   that matters. One outside volunteer run is recorded below; a volunteer
   run is not adoption.
@@ -200,6 +201,7 @@ tauway demo ──> three live local miners, signed requests, weights
 tauway migrate ──> v10 scan findings, reviewed diff, mechanical codemod
 tauway scan ──> live subnet structure read with printed caveats
 tauway dryrun ────> localnet probe, testnet read, signed round trip, receipt
+scripts/localnet_receipt.py ──> subnet, neurons, weights, read back on localnet
 tauway evidence ──> dated evidence page from real command output
 ```
 

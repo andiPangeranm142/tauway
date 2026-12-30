@@ -410,8 +410,14 @@ def _dryrun_section(dry) -> str:
             f"signed round trip answer {trip.get('answer')!r}, answer "
             f"signature verified {trip.get('answer_signature_verified')}, "
             f"dry-run weights {trip.get('weights_dry_run')}")
-    facts.append("no transaction built, signed, or sent; "
-                 "registration on a chain is the step still ahead")
+    facts.append("this command sends no transaction; the full localnet "
+                 "registration is proven separately: on 30 December 2026 "
+                 "the official localnet image registered subnet netuid 2 "
+                 "at block 95, validator uid 1 and miner uid 2, set "
+                 "weights at block 369, and read miner weight 1.0 back "
+                 "from the chain at block 373; dated receipt in "
+                 "localnet-receipt.json, rerun via the Localnet "
+                 "registration receipt workflow")
     items = "".join(f"<li>{_esc(f)}</li>" for f in facts)
     return (
         '<div class="dry"><h3>Dry run: <span class="verdict-word">'

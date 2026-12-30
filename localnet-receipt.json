@@ -1,0 +1,140 @@
+{
+  "observed_at": "2026-12-30T20:19:56.331223+00:00",
+  "network": "local",
+  "endpoint": "ws://127.0.0.1:9944",
+  "image": "ghcr.io/raofoundation/subtensor-localnet:devnet",
+  "dev_account": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+  "steps": {
+    "fund_owner": {
+      "success": true,
+      "extrinsic_id": "77-0002"
+    },
+    "fund_validator": {
+      "success": true,
+      "extrinsic_id": "82-0002"
+    },
+    "fund_miner": {
+      "success": true,
+      "extrinsic_id": "87-0002"
+    },
+    "register_subnet": {
+      "success": true,
+      "extrinsic_id": "95-0002",
+      "netuid": 2,
+      "registration_mode": "immediate"
+    },
+    "start_call": {
+      "success": true,
+      "extrinsic_id": "100-0002"
+    },
+    "burned_register_validator": {
+      "success": true,
+      "extrinsic_id": "110-0003"
+    },
+    "burned_register_miner": {
+      "success": true,
+      "extrinsic_id": "117-0003"
+    },
+    "stake_validator": {
+      "success": true,
+      "extrinsic_id": "122-0002"
+    },
+    "set_commit_reveal_weights_enabled": {
+      "success": true,
+      "extrinsic_id": "363-0002"
+    },
+    "set_weights": {
+      "success": true,
+      "extrinsic_id": "369-0002",
+      "attempts": 1
+    }
+  },
+  "tauway_chaincheck": {
+    "network": "local",
+    "endpoint": "ws://127.0.0.1:9944",
+    "block_number": 74,
+    "peers": 3,
+    "syncing": false,
+    "caveat": "Read-only chain check, no transaction was built, signed, or sent, and no wallet was touched. A full localnet dry run still needs the official subtensor localnet image or a source build."
+  },
+  "tauway_roundtrip": {
+    "answer": "HELLO SUBNET",
+    "answer_signature_verified": true,
+    "weights_dry_run": {
+      "0": 1.0
+    },
+    "weight_intent_u16": {
+      "uids": [
+        0
+      ],
+      "weights_u16": [
+        65535
+      ]
+    }
+  },
+  "addresses": {
+    "owner": {
+      "coldkey": "5FRMAxCaeNHpdjhUYiCvRGR9ZH4rHMRiMZQ1PSpoFUBPoJuj",
+      "hotkey": "5GpsCLQUY56dwkWy7P7khzyiDKmviPMVGyoPR3vkXTC46T2t"
+    },
+    "validator": {
+      "coldkey": "5EeYU4MsPzTPLTZfEXDi9kt1ug5aRRQMZbWRs44NsizdQt4J",
+      "hotkey": "5HnKe3UnuKeXnD3NNCTEWtjiCBreqK5Gdx7h1gcpKpaHTqss"
+    },
+    "miner": {
+      "coldkey": "5EFcxr6G6XyX7ooKZNvq128YEQ5MVjEZKe5CYkwnT69qahW7",
+      "hotkey": "5GxPcHHk6KyjSisBUVBG9vw5FkjsQqQAtNwatHTn7jajmYcb"
+    }
+  },
+  "block_start": 75,
+  "alice_balance_tao": "\u03c41,000,000.000000000",
+  "netuid": 2,
+  "start_schedule": {
+    "netuid": 2,
+    "registered_at": 95,
+    "start_call_delay": 0,
+    "earliest_start_block": 95,
+    "current_block": 99
+  },
+  "uids": {
+    "validator": 1,
+    "miner": 2
+  },
+  "block_end": 373,
+  "metagraph": {
+    "block": 373,
+    "neurons": [
+      {
+        "uid": 0,
+        "hotkey": "5GpsCLQUY56dwkWy7P7khzyiDKmviPMVGyoPR3vkXTC46T2t",
+        "coldkey": "5FRMAxCaeNHpdjhUYiCvRGR9ZH4rHMRiMZQ1PSpoFUBPoJuj",
+        "validator_permit": true,
+        "total_stake": "84.828925951\u03b2",
+        "block_at_registration": 95
+      },
+      {
+        "uid": 1,
+        "hotkey": "5HnKe3UnuKeXnD3NNCTEWtjiCBreqK5Gdx7h1gcpKpaHTqss",
+        "coldkey": "5EeYU4MsPzTPLTZfEXDi9kt1ug5aRRQMZbWRs44NsizdQt4J",
+        "validator_permit": true,
+        "total_stake": "510.336861920\u03b2",
+        "block_at_registration": 110
+      },
+      {
+        "uid": 2,
+        "hotkey": "5GxPcHHk6KyjSisBUVBG9vw5FkjsQqQAtNwatHTn7jajmYcb",
+        "coldkey": "5EFcxr6G6XyX7ooKZNvq128YEQ5MVjEZKe5CYkwnT69qahW7",
+        "validator_permit": false,
+        "total_stake": "4.100022890\u03b2",
+        "block_at_registration": 117
+      }
+    ]
+  },
+  "weights_read_back": {
+    "1": {
+      "2": 1.0
+    }
+  },
+  "miner_weight_read_back": 1.0,
+  "verdict": "LOCALNET REGISTRATION PROVEN"
+}

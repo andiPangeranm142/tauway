@@ -30,7 +30,8 @@ only. No live presentation requirement found on the official page.
 - [x] UI direction: CLI first, terminal ledger identity, no web dashboard
 - [x] Build: standard library only Python, 23 tests passing, demo end to end
 - [x] Evolution upgrade: field teardown in TEARDOWN.md, signed answers, persistent replay store, sr25519 end to end, validator-side red team, migrate codemod, pytest fixtures, live scan, evidence page, wheel verified
-- [ ] Polish and freeze: full localnet registration receipt, external subnet team adoption
+- [x] Polish and freeze: full localnet registration receipt proven 30 Dec 2026 (netuid 2, validator uid 1, miner uid 2, weight 1.0 read back block 373)
+- [ ] External subnet team adoption
 - [x] README: proof table, judging highlights, honest limits
 - [ ] Pitch story and slides
 - [x] Demo video, maximum 3 minutes: https://www.youtube.com/watch?v=KOboFYS03qM
@@ -55,3 +56,14 @@ only. No live presentation requirement found on the official page.
 - 22 Dec 2026: daily audit. Test count corrected to 35 passing plus 1 SDK-gated
   skip (36 collected); deployment and repository tracker items marked done.
   Checkpoint 2 was submitted on 21 Dec 2026 ahead of the 22 Dec 22:59 WIB limit.
+
+- 30 Dec 2026: full localnet registration proven against the official
+  subtensor-localnet devnet image, funded from the public dev account
+  Alice. Subnet netuid 2 registered block 95, start_call block 100,
+  validator uid 1, miner uid 2, validator stake, commit-reveal disabled
+  by owner hyperparameter, weights set block 369, miner weight 1.0 read
+  back at block 373. Receipt localnet-receipt.json, script
+  scripts/localnet_receipt.py, manual workflow localnet.yml. GitHub
+  Actions runs were stuck queued that evening, so the recorded run used
+  the official image node binary directly; the workflow reruns the same
+  script in CI. Testnet registration and external adoption remain open.

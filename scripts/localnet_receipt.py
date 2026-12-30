@@ -75,7 +75,16 @@ async def main_async(out_path):
         "steps": {},
     }
 
-    probe = chaincheck.check("local", timeout=30)
+    probe = None
+    for attempt in range(15):
+        try:
+            probe = chaincheck.check("local", timeout=30)
+            break
+        except Exception as exc:
+            log("tauway_chaincheck_retry", attempt=attempt, error=str(exc))
+            time.sleep(3)
+    if probe is None:
+        raise RuntimeError("tauway chaincheck never answered")
     receipt["tauway_chaincheck"] = probe
     log("tauway_chaincheck", block=probe["block_number"])
 
@@ -170,26 +179,33 @@ async def main_async(out_path):
                 wallets["validator"], "stake_validator")
             receipt["steps"]["stake_validator"] = facts
 
-            for name, value in (("commit_reveal_weights_enabled", 0),
-                                ("min_allowed_weights", 1)):
-                try:
-                    _, facts = await execute(
-                        client,
+            for name, value in (("commit_reveal_weights_enabled", 0),):
+                facts = None
+                for attempt in range(36):
+                    result = await client.execute(
                         bt.SetHyperparameter(netuid=netuid, name=name,
                                              value=value),
-                        wallets["owner"], f"set_{name}")
-                    receipt["steps"][f"set_{name}"] = facts
-                except Exception as exc:
-                    receipt["steps"][f"set_{name}"] = {
-                        "success": False, "error": str(exc)}
-                    log(f"set_{name}_skipped", error=str(exc))
+                        wallets["owner"])
+                    facts = result_facts(result)
+                    log(f"set_{name}_attempt", attempt=attempt, **facts)
+                    if result.success:
+                        break
+                    await asyncio.sleep(10)
+                receipt["steps"][f"set_{name}"] = facts
 
             last_error = None
             for attempt in range(60):
-                result = await client.execute(
-                    bt.SetWeights(netuid=netuid,
-                                  weights={miner_uid: 1.0}),
-                    wallets["validator"])
+                try:
+                    result = await client.execute(
+                        bt.SetWeights(netuid=netuid,
+                                      weights={miner_uid: 1.0}),
+                        wallets["validator"])
+                except Exception as exc:
+                    facts = {"success": False, "error": str(exc)}
+                    log("set_weights_attempt", attempt=attempt, **facts)
+                    last_error = facts
+                    await asyncio.sleep(10)
+                    continue
                 facts = result_facts(result)
                 log("set_weights_attempt", attempt=attempt, **facts)
                 if result.success:
@@ -203,7 +219,14 @@ async def main_async(out_path):
                                    f"{last_error}")
 
             graph = await client.subnets.metagraph(netuid)
-            rows = await client.weights.weights(netuid)
+            rows = {}
+            for attempt in range(36):
+                rows = await client.weights.weights(netuid)
+                if rows.get(validator_uid, {}).get(miner_uid, 0.0) > 0:
+                    break
+                log("weights_read_back_wait", attempt=attempt, rows=rows)
+                await asyncio.sleep(10)
+            graph = await client.subnets.metagraph(netuid)
             receipt["block_end"] = await client.block()
             receipt["metagraph"] = {
                 "block": graph.block,
