@@ -50,8 +50,15 @@ nav.views a:hover{color:var(--bone)}
 nav.views a.active{background:var(--signal);color:var(--ink)}
 main{max-width:1160px;margin:0 auto;padding:0 20px 64px}
 .view{display:none}
-.view.active{display:block;animation:rise .5s cubic-bezier(.22,1,.36,1)}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view.active{display:block;animation:rise .55s cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;transform:perspective(900px) translateY(18px) rotateX(2.5deg)}to{opacity:1;transform:none}}
+.tilt{transform-style:preserve-3d;will-change:transform;
+transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.flow div,.miner,.dry{box-shadow:0 18px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(244,242,228,.07)}
+.miner{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.flow div{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.install{box-shadow:0 16px 30px rgba(0,0,0,.4),0 0 0 1px rgba(200,245,66,.12)}
+h1{text-shadow:0 2px 0 rgba(0,0,0,.35),0 22px 44px rgba(0,0,0,.45)}
 section{margin-top:44px}
 .sec-head{border-bottom:2px solid var(--bone);padding-bottom:12px;margin-bottom:24px;
 display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
@@ -94,7 +101,13 @@ border-bottom:1px solid var(--line)}
 .verdict .what small{display:block;color:var(--bone-dim);font-size:.82rem;margin-top:2px}
 .stamp{margin-left:auto;font-family:var(--display);font-weight:800;
 letter-spacing:.14em;font-size:1.3rem;padding:2px 14px;border:3px solid;
-border-radius:4px;transform:rotate(-3deg);white-space:nowrap}
+border-radius:4px;white-space:nowrap;
+animation:slam .6s cubic-bezier(.2,1.6,.36,1) both}
+.verdict:nth-child(2) .stamp{animation-delay:.14s}
+.verdict:nth-child(3) .stamp{animation-delay:.28s}
+@keyframes slam{0%{opacity:0;transform:perspective(600px) scale(2.1) rotate(-14deg)}
+60%{opacity:1;transform:perspective(600px) scale(.94) rotate(-2deg)}
+100%{opacity:1;transform:perspective(600px) scale(1) rotate(-3deg)}}
 .stamp.pass{color:var(--signal);border-color:var(--signal)}
 .stamp.fail{color:var(--coral);border-color:var(--coral)}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
@@ -130,8 +143,9 @@ text-transform:uppercase;color:var(--bone-dim)}
 .track{height:16px;background:var(--ink-2);border:1px solid var(--line);
 border-radius:3px;overflow:hidden}
 .fill{height:100%;width:0;animation:grow 1.1s cubic-bezier(.22,1,.36,1) forwards}
+.fill{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.28),2px 3px 6px rgba(0,0,0,.45)}
 .fill.naive{background:repeating-linear-gradient(-45deg,var(--coral) 0 10px,#d94f33 10px 20px)}
-.fill.hard{background:var(--signal)}
+.fill.hard{background:linear-gradient(180deg,#dcff70,var(--signal) 55%,#9ccc1e)}
 .fill.zero{width:5px!important;background:var(--signal);animation:none}
 @keyframes grow{to{width:var(--w)}}
 .lane .val{font-family:var(--mono);font-size:.95rem;font-weight:700;text-align:right;
@@ -161,7 +175,9 @@ line-height:1;margin:16px 0 4px;font-variant-numeric:tabular-nums}
 color:var(--bone-dim)}
 .miner .wtrack{height:12px;background:var(--ink-2);border:1px solid var(--line);
 border-radius:3px;overflow:hidden;margin-top:10px}
-.miner .wfill{height:100%;width:0;background:var(--violet);
+.miner .wfill{height:100%;width:0;
+background:linear-gradient(180deg,#a58bff,var(--violet) 55%,#5a3ae0);
+box-shadow:inset 0 2px 0 rgba(255,255,255,.35),2px 3px 6px rgba(0,0,0,.45);
 animation:grow 1.1s cubic-bezier(.22,1,.36,1) .2s forwards}
 .miner.dead .weight{color:#6d7159}
 @media(max-width:760px){.miners{grid-template-columns:1fr}}
@@ -192,7 +208,9 @@ font-variant-numeric:tabular-nums}
 .pool .meta{font-size:.85rem;color:var(--bone-dim);margin-top:3px}
 .pool .ptrack{height:10px;background:var(--ink-2);border:1px solid var(--line);
 border-radius:3px;overflow:hidden;margin-top:9px}
-.pool .pfill{height:100%;width:0;background:var(--violet);
+.pool .pfill{height:100%;width:0;
+background:linear-gradient(180deg,#a58bff,var(--violet) 55%,#5a3ae0);
+box-shadow:inset 0 2px 0 rgba(255,255,255,.35),2px 3px 6px rgba(0,0,0,.45);
 animation:grow 1.1s cubic-bezier(.22,1,.36,1) forwards}
 .caveat{margin-top:20px;border-left:5px solid var(--violet);background:var(--panel);
 padding:14px 18px;font-size:.92rem;color:var(--bone-dim);border-radius:0 8px 8px 0}
@@ -431,6 +449,22 @@ if(btn)btn.addEventListener("click",function(){
     navigator.clipboard.writeText("pip install tauway").then(done,done);
   }else{done();}
 });
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.querySelectorAll(".miner,.flow div").forEach(function(el){
+    el.classList.add("tilt");
+    function move(e){
+      var r=el.getBoundingClientRect();
+      var x=((e.clientX-r.left)/r.width-.5),y=((e.clientY-r.top)/r.height-.5);
+      el.style.setProperty("--ry",(x*7).toFixed(2)+"deg");
+      el.style.setProperty("--rx",(-y*7).toFixed(2)+"deg");
+    }
+    function reset(){el.style.setProperty("--rx","0deg");
+      el.style.setProperty("--ry","0deg");}
+    el.addEventListener("pointermove",move);
+    el.addEventListener("pointerleave",reset);
+    el.addEventListener("pointerup",reset);
+  });
+}
 })();
 </script>
 """
