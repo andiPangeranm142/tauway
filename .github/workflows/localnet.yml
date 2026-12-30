@@ -1,0 +1,39 @@
+name: Localnet registration receipt
+on:
+  workflow_dispatch:
+jobs:
+  localnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start official subtensor localnet
+        run: |
+          docker run -d --rm --name local_chain \
+            -p 9944:9944 -p 9945:9945 \
+            ghcr.io/raofoundation/subtensor-localnet:devnet
+      - name: Install tauway and the bittensor SDK
+        run: pip install -e . "bittensor>=11,<12"
+      - name: Wait for the chain to answer
+        run: |
+          for i in $(seq 1 60); do
+            if tauway chaincheck --network local; then exit 0; fi
+            sleep 5
+          done
+          docker logs local_chain | tail -100
+          exit 1
+      - name: Register subnet and neurons, set weights, read back
+        run: python scripts/localnet_receipt.py --out localnet-receipt.json
+      - name: Upload receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: localnet-receipt
+          path: localnet-receipt.json
+          if-no-files-found: ignore
+      - name: Localnet logs on failure
+        if: failure()
+        run: docker logs local_chain | tail -100
