@@ -25,9 +25,13 @@ ENDPOINTS = {
 GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 
 
-def encode_frame(payload: bytes, mask_key: bytes = None) -> bytes:
+MAX_INVALID_FRAMES = 8
+
+
+def encode_frame(payload: bytes, mask_key: bytes = None,
+                 opcode: int = 0x1) -> bytes:
     mask_key = mask_key or os.urandom(4)
-    header = bytearray([0x81])
+    header = bytearray([0x80 | opcode])
     length = len(payload)
     if length < 126:
         header.append(0x80 | length)
@@ -42,33 +46,44 @@ def encode_frame(payload: bytes, mask_key: bytes = None) -> bytes:
 
 
 def decode_frame(data: bytes, expect_masked: bool = False):
+    decoded = decode_frame_full(data, expect_masked=expect_masked)
+    if decoded is None:
+        return None
+    _, _, payload, rest = decoded
+    return payload, rest
+
+
+def decode_frame_full(data: bytes, expect_masked: bool = False):
+    """Return (fin, opcode, payload, rest), or None if incomplete."""
     if len(data) < 2:
-        return None, data
+        return None
+    fin = bool(data[0] & 0x80)
+    opcode = data[0] & 0x0F
     length = data[1] & 0x7F
     offset = 2
     if length == 126:
         if len(data) < offset + 2:
-            return None, data
+            return None
         length = struct.unpack(">H", data[offset:offset + 2])[0]
         offset += 2
     elif length == 127:
         if len(data) < offset + 8:
-            return None, data
+            return None
         length = struct.unpack(">Q", data[offset:offset + 8])[0]
         offset += 8
     masked = bool(data[1] & 0x80)
     mask_key = b""
     if masked:
         if len(data) < offset + 4:
-            return None, data
+            return None
         mask_key = data[offset:offset + 4]
         offset += 4
     if len(data) < offset + length:
-        return None, data
+        return None
     payload = data[offset:offset + length]
     if masked:
         payload = bytes(b ^ mask_key[i % 4] for i, b in enumerate(payload))
-    return payload, data[offset + length:]
+    return fin, opcode, payload, data[offset + length:]
 
 
 class ChainRPC:
@@ -140,19 +155,51 @@ class ChainRPC:
                               "method": method,
                               "params": params or []}).encode()
         self.sock.sendall(encode_frame(payload))
+        invalid = 0
+        fragments = b""
         while True:
-            frame, self.buffer = decode_frame(self.buffer)
-            if frame is None:
+            decoded = decode_frame_full(self.buffer)
+            if decoded is None:
                 chunk = self.sock.recv(65536)
                 if not chunk:
                     raise ConnectionError("endpoint closed mid-response")
                 self.buffer += chunk
                 continue
-            message = json.loads(frame.decode("utf-8"))
+            fin, opcode, frame, self.buffer = decoded
+            if opcode == 0x9:  # ping: answer pong, keep waiting
+                self.sock.sendall(encode_frame(frame, opcode=0xA))
+                continue
+            if opcode == 0xA:  # pong: ignore
+                continue
+            if opcode == 0x8:  # close
+                raise ConnectionError(
+                    f"endpoint closed the websocket during {method}")
+            if opcode in (0x1, 0x2, 0x0):
+                fragments += frame
+                if not fin:
+                    continue
+                frame, fragments = fragments, b""
+            try:
+                message = json.loads(frame.decode("utf-8"))
+                if not isinstance(message, dict):
+                    raise ValueError("response is not a JSON object")
+            except (UnicodeDecodeError, ValueError) as exc:
+                invalid += 1
+                if invalid > MAX_INVALID_FRAMES:
+                    raise RuntimeError(
+                        f"{method}: endpoint sent {invalid} empty or "
+                        f"non-JSON frames, last one {frame[:40]!r}") from exc
+                continue
             if message.get("id") != request_id:
                 continue
             if "error" in message:
                 raise RuntimeError(f"{method} error: {message['error']}")
+            if "result" not in message:
+                invalid += 1
+                if invalid > MAX_INVALID_FRAMES:
+                    raise RuntimeError(
+                        f"{method}: response has no result field")
+                continue
             return message["result"]
 
     def close(self):
