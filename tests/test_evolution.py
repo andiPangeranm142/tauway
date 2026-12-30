@@ -203,6 +203,20 @@ class EvidenceTest(unittest.TestCase):
         self.assertIn("https://github.com/andiPangeranm142/tauway", html)
         self.assertNotIn("\u2014", html)
 
+    def test_evidence_page_views_and_links(self):
+        from tauway import evidence
+        html = evidence.build_page(
+            outputs={"Conformance": "official btauth/1 ed25519 vector: PASS"},
+            data={"conformance": True},
+            generated_at="2026-12-31T01:00:00+07:00")
+        for view in ("overview", "gate", "demo", "field", "start"):
+            self.assertIn(f'id="view-{view}"', html)
+            self.assertIn(f'href="#{view}"', html)
+        self.assertIn("https://www.youtube.com/watch?v=KOboFYS03qM", html)
+        self.assertIn("https://pypi.org/project/tauway/", html)
+        self.assertIn("pip install tauway", html)
+        self.assertEqual(html.count("Open the repository"), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
