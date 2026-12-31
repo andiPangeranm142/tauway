@@ -29,7 +29,7 @@ One install, `pip install tauway`, gives a subnet builder:
   store.
 - Hardened incentive scoring with a red-team gate that measures what
   attacker families capture before a mechanism ships.
-- A doctor preflight that rejects removed v11 APIs, a migration scan and
+- A doctor preflight that rejects removed v10 APIs, a migration scan and
   codemod for v10 code, and MCP tools so coding agents stop writing
   APIs that no longer exist.
 - A read-only chaincheck over WebSocket JSON-RPC with no wallet, and a
