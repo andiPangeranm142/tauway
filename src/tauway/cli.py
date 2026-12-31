@@ -158,7 +158,11 @@ def main(argv=None) -> int:
         return 0 if result["ok"] else 1
     if args.command == "status-check":
         scenarios = len(redteam.run()["hardened"])
-        result = statuscheck.check(args.readme, args.tests, scenarios)
+        try:
+            result = statuscheck.check(args.readme, args.tests, scenarios)
+        except OSError as exc:
+            print(f"status-check failed: {exc}", file=sys.stderr)
+            return 2
         for failure in result["failures"]:
             print(f"drift: {failure}")
         print(f"status-check: {'PASS' if result['ok'] else 'FAIL'} "

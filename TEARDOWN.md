@@ -5,14 +5,12 @@ with original Tauway code, names, text, and design. No rival code, copy, or
 visual identity is reused. Licenses noted where verified; where a license was
 not verified, nothing is copied and only the public feature pattern is judged.
 
-Scoring lens, official Track 2 criteria verified live on HackQuest
-25 Dec 2026, Prizes and Judging tab: technical implementation and code
-quality 30, Bittensor integration depth 25, usefulness and developer
-experience 20, documentation and usability 15, innovation and
-originality 10. Prizes Track 2: $2,000 / $1,000 / $500. The Overview tab
-lists generic weights 25/25/25/25 and names community voting as a
-factor, an unresolved inconsistency on the official page. Demo video
-maximum 3 minutes.
+Scoring lens, official Track 2 criteria from the Prizes and Judging
+tab, corrected 1 Jan 2027: problem relevance 10, practical utility 25,
+technical execution 25, originality 10, developer experience 15,
+interoperability 15. Prizes Track 2 total $3,000: first $1,500, second
+$1,000, no third place, Community Prize 5 x $100. Demo video maximum
+3 minutes.
 
 ## assay (MIT, on PyPI)
 

@@ -77,7 +77,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 | Evidence page | Working | tauway evidence generates docs/index.html from real command output, dated, no external assets |
 | Dry-run verdict | Working | `tauway dryrun` probes the localnet endpoint, reads live testnet, runs a fresh scaffold signed round trip, maps weights to a u16 intent simulation, and writes a dated JSON receipt |
 | Localnet registration | Working, proven 30 December 2026 | Against the official `ghcr.io/raofoundation/subtensor-localnet:devnet` chain, funded from the public dev account Alice: subnet netuid 2 registered at block 95, start_call at block 100, validator uid 1 and miner uid 2 burned-registered, validator staked, weights set at block 369, miner weight 1.0 read back from chain storage at block 373. Dated receipt: `localnet-receipt.json`; rerun with `scripts/localnet_receipt.py` or the Localnet registration receipt GitHub workflow |
-| Package | Working | pip install tauway from PyPI, version 0.2.1, installed in a clean venv with tauway quickstart PASS on 25 December 2026; wheel, console script, and pytest plugin entry points verified |
+| Package | Working | pip install tauway from PyPI, version 0.2.2, installed in a clean venv with tauway quickstart PASS on 1 January 2027; wheel, console script, and pytest plugin entry points verified |
 
 Red-team results, deterministic and offline:
 
@@ -102,32 +102,41 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 
 ## Judging highlights
 
-- Usefulness and developer experience (20): v11 removed the networking stack and
-  the template is archived, so the launch path itself is the problem. Tauway
+Official Track 2 criteria, Prizes and Judging tab: problem relevance 10,
+practical utility 25, technical execution 25, originality 10, developer
+experience 15, interoperability 15. Track 2 prizes total $3,000: first
+$1,500, second $1,000, and a Community Prize of 5 x $100. There is no
+third place.
+
+- Problem relevance (10): v11 removed the networking stack and the
+  template is archived, so the launch path itself is the problem. Tauway
   is that path, end to end, in one command.
-- Technical implementation and code quality (30): standard library only core, 65 automated
+- Practical utility (25): scaffold, signed requests and answers,
+  hardened scoring, an incentive gate that measures what attacker
+  families capture, and full localnet registration proven with a dated
+  receipt (netuid 2, miner weight 1.0 read back from chain storage).
+- Technical execution (25): standard library only core, 67 automated
   tests in the suite. The documented unittest command
-  (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 59 of
-  them, 58 passing and one sr25519 test skipped without the official
+  (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 61 of
+  them, 60 passing and one sr25519 test skipped without the official
   SDK installed; the remaining six pytest-style tests pass separately
-  under pytest, for 64 passing and one skipped in total. A
-  status-check gate that fails when README
-  numbers drift from the code, conformance
-  against the official signed-requests test vector, failure
-  paths tested for replay, stale, tampered, wrong receiver, and untrusted
-  sender.
-- Bittensor integration depth (25): btauth/1 wire format byte for byte, SS58
-  addresses, trusted-scheme rule from the official docs, v10 to v11 migration
-  facts, dry-run weights that map to the bt.SetWeights intent, and a read-only
-  chaincheck that reads live testnet block height over WebSocket JSON-RPC
-  with no wallet and no transaction, and a dryrun verdict that probes
-  localnet, reads testnet, runs the signed scaffold round trip, and
-  records a dated receipt without claiming a registration it did not do.
-- Documentation and usability (15): one-command quickstart verdict, one-command scaffold, doctor findings
-  that name the fix, MCP tools so coding agents stop writing removed APIs.
-- Innovation and originality (10): the launch kit, conformance check,
-  incentive gate, and agent guardrail ship as one product instead of four
-  separate tools a subnet team must stitch together.
+  under pytest, for 66 passing and one skipped in total. A
+  status-check gate that fails when README numbers drift from the code,
+  conformance against the official signed-requests test vector, failure
+  paths tested for replay, stale, tampered, wrong receiver, and
+  untrusted sender.
+- Originality (10): the launch kit, conformance check, incentive gate,
+  and agent guardrail ship as one product instead of four separate
+  tools a subnet team must stitch together.
+- Developer experience (15): one-command quickstart verdict, one-command
+  scaffold, doctor findings that name the fix, MCP tools so coding
+  agents stop writing removed APIs, and `pip install tauway` from PyPI.
+- Interoperability (15): btauth/1 wire format byte for byte, SS58
+  addresses, the trusted-scheme rule from the official docs, v10 to v11
+  migration facts and codemod, dry-run weights that map to the
+  bt.SetWeights intent, and a read-only chaincheck that reads live
+  testnet block height over WebSocket JSON-RPC with no wallet and no
+  transaction.
 
 ## Honest limits
 

@@ -22,7 +22,16 @@ def count_tests(tests_dir) -> int:
 
 
 def check(readme_path, tests_dir, scenario_count: int) -> dict:
-    text = Path(readme_path).read_text(encoding="utf-8")
+    readme = Path(readme_path)
+    if not readme.is_file():
+        raise FileNotFoundError(
+            f"README not found at {readme_path!r}; run status-check from "
+            "the Tauway repository root or pass --readme PATH")
+    if not Path(tests_dir).is_dir():
+        raise FileNotFoundError(
+            f"tests directory not found at {tests_dir!r}; run status-check "
+            "from the Tauway repository root or pass --tests PATH")
+    text = readme.read_text(encoding="utf-8")
     failures = []
     match = re.search(r"(\d+)\s+automated\s*\n?\s*tests", text)
     actual_tests = count_tests(tests_dir)

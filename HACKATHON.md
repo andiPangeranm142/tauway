@@ -3,18 +3,14 @@
 Contest: 2026 Bittensor Global Hackathon, Track 2 Developer Tools and Infrastructure.
 Final deadline: 19 Jan 2027 22:59 WIB (roster lock 23:59 UTC+8).
 Checkpoint 2: 22 Dec 2026 22:59 WIB, Typeform progress, blockers, next steps.
-Prizes Track 2, verified live 25 Dec 2026: $2,000 / $1,000 / $500, pool
-$3,500, 3 winning teams. Header pool $17,000.
+Prizes Track 2, corrected against the official Prizes and Judging tab
+1 Jan 2027: total $3,000, first $1,500, second $1,000, no third place,
+Community Prize 5 x $100.
 
-Judging criteria Track 2, verified live on HackQuest 25 Dec 2026,
-Prizes and Judging tab: technical implementation and code quality 30,
-Bittensor integration depth 25, usefulness and developer experience 20,
-documentation and usability 15, innovation and originality 10. The
-Overview tab on the same page lists generic weights instead, technical
-execution 25, Bittensor integration 25, usefulness and impact 25,
-presentation and documentation 25, and names community voting as a
-factor. That inconsistency is official and unresolved; the track level
-tab is the specific one. Demo video maximum 3 minutes.
+Judging criteria Track 2, official Prizes and Judging tab: problem
+relevance 10, practical utility 25, technical execution 25, originality
+10, developer experience 15, interoperability 15. Demo video maximum
+3 minutes; the current demo runs 1:38.
 
 Deliverables: public GitHub repository, working prototype or live demo,
 demo video maximum 3 minutes, README with setup instructions, one track
