@@ -107,10 +107,10 @@ floor sits clear of evaluator noise, and quality is the median of samples.
   is that path, end to end, in one command.
 - Technical implementation and code quality (30): standard library only core, 64 automated
   tests in the suite. The documented unittest command
-  (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 54 of
-  them, 53 passing and one sr25519 test skipped without the official
+  (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 58 of
+  them, 57 passing and one sr25519 test skipped without the official
   SDK installed; the remaining six pytest-style tests pass separately
-  under pytest, for 59 passing and one skipped in total. A
+  under pytest, for 63 passing and one skipped in total. A
   status-check gate that fails when README
   numbers drift from the code, conformance
   against the official signed-requests test vector, failure
