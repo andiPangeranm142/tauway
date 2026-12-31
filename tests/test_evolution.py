@@ -217,6 +217,29 @@ class EvidenceTest(unittest.TestCase):
         self.assertIn("pip install tauway", html)
         self.assertEqual(html.count("Open the repository"), 0)
 
+    def test_field_card_separates_proven_registration_from_dryrun(self):
+        from tauway import evidence
+        dry = {"verdict": "PARTIAL",
+               "observed_at": "2026-12-31T00:00:00+00:00",
+               "localnet": {"ok": False,
+                            "endpoint": "ws://127.0.0.1:9944"},
+               "testnet": {"ok": True, "block_number": 1, "peers": 2},
+               "roundtrip": {"answer": "HELLO SUBNET",
+                             "answer_signature_verified": True,
+                             "weights_dry_run": {"0": 1.0}}}
+        html = evidence.build_page(
+            outputs={}, data={"dryrun": dry},
+            generated_at="2026-12-31T12:00:00+07:00")
+        self.assertIn("Localnet registration:", html)
+        self.assertIn("Proven", html)
+        self.assertIn("netuid 2", html)
+        self.assertIn("miner weight 1.0", html)
+        self.assertIn("sends no transaction by design", html)
+        self.assertIn("Dry run command receipt: PARTIAL", html)
+        self.assertNotIn("Dry run: <span", html)
+        self.assertLess(html.index("Localnet registration:"),
+                        html.index("Dry run command receipt:"))
+
 
 if __name__ == "__main__":
     unittest.main()

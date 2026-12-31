@@ -223,6 +223,9 @@ font-size:1.6rem;margin:0 0 6px}
 .dry ul{margin:14px 0 0;padding-left:20px;color:var(--bone-dim)}
 .dry li{margin:6px 0}
 .dry code{font-family:var(--mono);font-size:.85rem;color:var(--bone)}
+.dry .lead{color:var(--bone-dim);margin:0 0 6px;max-width:68ch}
+.dry h4{font-family:var(--display);text-transform:uppercase;
+letter-spacing:.06em;font-size:1.05rem;margin:22px 0 4px;color:var(--bone)}
 
 /* start */
 .term{background:#0a0c05;border:1px solid var(--line);border-radius:12px;
@@ -410,20 +413,27 @@ def _dryrun_section(dry) -> str:
             f"signed round trip answer {trip.get('answer')!r}, answer "
             f"signature verified {trip.get('answer_signature_verified')}, "
             f"dry-run weights {trip.get('weights_dry_run')}")
-    facts.append("this command sends no transaction; the full localnet "
-                 "registration is proven separately: on 30 December 2026 "
-                 "the official localnet image registered subnet netuid 2 "
-                 "at block 95, validator uid 1 and miner uid 2, set "
-                 "weights at block 369, and read miner weight 1.0 back "
-                 "from the chain at block 373; dated receipt in "
-                 "localnet-receipt.json, rerun via the Localnet "
-                 "registration receipt workflow")
     items = "".join(f"<li>{_esc(f)}</li>" for f in facts)
     return (
-        '<div class="dry"><h3>Dry run: <span class="verdict-word">'
-        f'{_esc(dry.get("verdict", "?"))}</span></h3>'
+        '<div class="dry"><h3>Localnet registration: '
+        '<span class="verdict-word">Proven</span></h3>'
+        '<p class="lead">Two separate checks, do not mix them. '
+        "<code>tauway dryrun</code> sends no transaction by design. "
+        "The full registration below was proven separately on a real "
+        "local chain.</p>"
+        "<ul><li>30 December 2026, official localnet image: subnet "
+        "netuid 2 registered at block 95, validator uid 1 and miner "
+        "uid 2 registered, weights set at block 369, miner weight 1.0 "
+        "read back from the chain at block 373</li>"
+        "<li>dated receipt in <code>localnet-receipt.json</code>; "
+        "rerun via the Localnet registration receipt workflow</li></ul>"
+        "<h4>Dry run command receipt: "
+        f'{_esc(dry.get("verdict", "?"))}</h4>'
         f'<p class="validator">observed {_esc(dry.get("observed_at", ""))}'
-        " by tauway dryrun</p>"
+        " by tauway dryrun, no transaction sent. The receipt alone is "
+        "partial when no local chain answers the probe on the machine "
+        "generating this page; it is not the registration proof "
+        "above.</p>"
         f"<ul>{items}</ul></div>")
 
 

@@ -105,12 +105,12 @@ floor sits clear of evaluator noise, and quality is the median of samples.
 - Usefulness and developer experience (20): v11 removed the networking stack and
   the template is archived, so the launch path itself is the problem. Tauway
   is that path, end to end, in one command.
-- Technical implementation and code quality (30): standard library only core, 64 automated
+- Technical implementation and code quality (30): standard library only core, 65 automated
   tests in the suite. The documented unittest command
-  (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 58 of
-  them, 57 passing and one sr25519 test skipped without the official
+  (`PYTHONPATH=src python3 -m unittest discover -s tests`) runs 59 of
+  them, 58 passing and one sr25519 test skipped without the official
   SDK installed; the remaining six pytest-style tests pass separately
-  under pytest, for 63 passing and one skipped in total. A
+  under pytest, for 64 passing and one skipped in total. A
   status-check gate that fails when README
   numbers drift from the code, conformance
   against the official signed-requests test vector, failure
