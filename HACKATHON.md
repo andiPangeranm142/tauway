@@ -29,7 +29,7 @@ only. No live presentation requirement found on the official page.
 - [x] Polish and freeze: full localnet registration receipt proven 30 Dec 2026 (netuid 2, validator uid 1, miner uid 2, weight 1.0 read back block 373)
 - [ ] External subnet team adoption
 - [x] README: proof table, judging highlights, honest limits
-- [ ] Pitch story and slides
+- [x] Pitch story and slides: written go-to-market summary in [PITCH.md](PITCH.md)
 - [x] Demo video, maximum 3 minutes: https://www.youtube.com/watch?v=aeaNWf2JcNo
 - [x] Deployment: evidence page live at tauway.pages.dev on Cloudflare Pages
 - [x] Repository: public at github.com/andiPangeranm142/tauway

@@ -138,6 +138,8 @@ third place.
   testnet block height over WebSocket JSON-RPC with no wallet and no
   transaction.
 
+Pitch and go-to-market summary: [PITCH.md](PITCH.md).
+
 ## Honest limits
 
 - Ed25519 hotkeys sign and verify natively. Sr25519 signing and
